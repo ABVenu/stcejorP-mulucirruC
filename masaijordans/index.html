@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masai Jordans</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #eef5f0;
+      color: #0f3d2c;
+      font-family: Georgia, serif;
+    }
+    header {
+      padding: 1.25rem 1.5rem;
+      background: #0f3d2c;
+    }
+    header a {
+      color: #fff;
+      font-family: sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    main {
+      width: min(48rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+    h1 { margin: 0 0 0.4rem; font-size: 2rem; }
+    .lead {
+      margin: 0 0 1.5rem;
+      font-family: sans-serif;
+      color: #5c6f64;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0 0 1.5rem;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid #c5d9ce;
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+    }
+    .stat strong {
+      display: block;
+      font-family: sans-serif;
+      font-size: 1.45rem;
+      line-height: 1.1;
+    }
+    .stat span {
+      display: block;
+      margin-top: 0.3rem;
+      font-family: sans-serif;
+      font-size: 0.82rem;
+      color: #5c6f64;
+    }
+    .stat.gold {
+      border-color: #c9a227;
+      background: #fff8e6;
+    }
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+    ul a {
+      display: block;
+      padding: 1rem 1.15rem;
+      background: #fff;
+      border: 1px solid #c5d9ce;
+      border-radius: 16px;
+      color: #0f3d2c;
+      font-family: sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    ul a:hover { border-color: #1f6b4a; }
+    ul span {
+      display: block;
+      margin-top: 0.25rem;
+      font-weight: 400;
+      color: #5c6f64;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">Projects</a>
+  </header>
+  <main>
+    <h1>Masai Jordans</h1>
+    <p class="lead">Invite list, 12-week club, and partner presentation</p>
+    <div class="stats">
+      <div class="stat"><strong>54,830</strong><span>Unique learners in scope</span></div>
+      <div class="stat"><strong>5,414</strong><span>Filtered · scored on max 10</span></div>
+      <div class="stat"><strong>29</strong><span>Extended shortlist · ≥ 6.0</span></div>
+      <div class="stat"><strong>27</strong><span>Final invite list</span></div>
+      <div class="stat gold"><strong>9.0</strong><span>Highest score (90%) · 1 learner</span></div>
+    </div>
+    <ul>
+      <li>
+        <a href="../1percentclub/MasaiJordans/v1/Masai_Jordans_Presentation.html">
+          Presentation
+          <span>Partner deck · funnel, tracks, and 12-week journey</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
