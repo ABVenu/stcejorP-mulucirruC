@@ -33,9 +33,88 @@
       text-decoration: none;
     }
     main {
-      width: min(46rem, calc(100% - 2rem));
+      width: min(52rem, calc(100% - 2rem));
       margin: 0 auto;
       padding: 2.5rem 0 4rem;
+    }
+    .section-label {
+      margin: 2.75rem 0 0.35rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--ink);
+      font-family: sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .section-label:first-of-type {
+      margin-top: 1.75rem;
+    }
+    h2.section-title {
+      margin-top: 0.35rem;
+      font-size: clamp(1.55rem, 3vw, 1.9rem);
+    }
+    h3 {
+      margin: 1.75rem 0 0.75rem;
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+    table.decisions {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 1.25rem;
+      font-family: sans-serif;
+      font-size: 0.92rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    table.decisions th,
+    table.decisions td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+    }
+    table.decisions tr:last-child th,
+    table.decisions tr:last-child td {
+      border-bottom: 0;
+    }
+    table.decisions th {
+      width: 32%;
+      color: var(--ink);
+      background: #f3f8f5;
+    }
+    .req-list {
+      counter-reset: req;
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 1rem;
+    }
+    .req-list li {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 0.85rem;
+    }
+    .req-list li::before {
+      counter-increment: req;
+      content: counter(req);
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 999px;
+      background: #f3f8f5;
+      border: 1px solid var(--line);
+      font-family: sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.4rem;
+      text-align: center;
+      color: var(--ink);
     }
     .flow-panel {
       position: relative;
@@ -209,7 +288,7 @@
   </header>
   <main>
     <h1>What is Masai Jordans?</h1>
-    <p class="meta">The Scouting (Initial Filtration) · The Climb (Core Assessment) · The Peak (Perks of Club)</p>
+    <p class="meta">Website content &amp; design brief · The Scouting (Initial Filtration) · The Climb (Core Assessment) · The Peak (Perks of Club)</p>
 
     <div class="refs">
       <strong>References</strong>
@@ -218,6 +297,9 @@
         <li>Internal presentation (PPT): <a href="../1percentclub/MasaiJordans/v1/Masai_Jordans_Presentation.html">Masai Jordans Presentation</a></li>
       </ul>
     </div>
+
+    <p class="section-label">Section 1</p>
+    <h2 class="section-title">Proper writeup</h2>
 
     <h2>Introduction</h2>
     <p>Masai is built with people who put their trust in the work. They showed up. They stayed consistent. They finished what they started. They did not wait to be asked twice.</p>
@@ -316,7 +398,8 @@ flowchart LR
       <li>Not a guaranteed job, stipend, or funding</li>
     </ul>
 
-    <h2>FAQ</h2>
+    <p class="section-label">Section 2</p>
+    <h2 class="section-title">FAQs</h2>
     <dl class="faq">
       <dt>Who is eligible?</dt>
       <dd>Masai School learners.</dd>
@@ -336,6 +419,62 @@ flowchart LR
       <dt>If I get an invitation, am I a member of Masai Jordans?</dt>
       <dd>No. An invite is only the start. You must clear the entrance interview, then prove yourself in the Core Assessment Period (The Climb). Only those who qualify and finish become Masai Jordans members. If you fail at any stage, you are out of the Masai Jordans race.</dd>
     </dl>
+
+    <p class="section-label">Section 3</p>
+    <h2 class="section-title">Product Design Requirements</h2>
+
+    <h3>Page type</h3>
+    <table class="decisions">
+      <tr>
+        <th>Multipage?</th>
+        <td><strong>No.</strong> One page.</td>
+      </tr>
+      <tr>
+        <th>Interaction?</th>
+        <td><strong>No.</strong> No forms, no apply, no waitlist, no chat, no referral, no login-gated actions on this page.</td>
+      </tr>
+      <tr>
+        <th>Page nature</th>
+        <td>An <strong>information page</strong> — it explains what Masai Jordans is.</td>
+      </tr>
+      <tr>
+        <th>Student details now?</th>
+        <td><strong>No.</strong> No names, photos, cities, scores, or member wall in this version. Can be added later when ready and consented.</td>
+      </tr>
+    </table>
+    <p>The page must still feel <strong>premium and exclusive</strong>. Information-only does not mean plain or soft. Design should carry weight, scarcity, and pride without turning into a product funnel.</p>
+
+    <h3>What the page must communicate visually</h3>
+    <ul class="plain">
+      <li>This is invite-only. The room is small.</li>
+      <li>Scout → Climb → Peak is the only journey.</li>
+      <li>Membership is earned after The Climb, not from the invite email.</li>
+      <li>Prestige without loud marketing.</li>
+    </ul>
+
+    <h3>Suggested design requirements</h3>
+    <ol class="req-list">
+      <li><strong>One composition first.</strong> The first viewport should feel like one exclusive statement: brand/name, one strong line, one short supporting line. No dashboard of cards, stats strips, or promo chips in the hero.</li>
+      <li><strong>Premium, not loud.</strong> Dark or high-contrast editorial feel is fine if it fits Masai brand. Avoid generic purple gradients, glow stacks, and soft “startup landing” templates. Restraint signals exclusivity better than noise.</li>
+      <li><strong>Journey as the spine.</strong> Scout · Climb · Peak should be the clearest visual path on the page. The filter-to-Peak flow can sit as one full-width diagram — readable, not a tiny square thumbnail.</li>
+      <li><strong>Numbers with weight.</strong> 54,830 → 5,414 → 27 can appear once as proof of scarcity. Do not turn them into a busy analytics panel.</li>
+      <li><strong>FAQ as quiet accordion.</strong> Useful, secondary. Not the hero.</li>
+      <li><strong>No Apply CTA.</strong> No primary button that looks like join/apply/register. If anything appears as action, it should only open FAQ or scroll within the page.</li>
+      <li><strong>No student wall now.</strong> Leave a clear content slot for a future “Members / Wall” section, but leave it empty on this page.</li>
+      <li><strong>Mobile.</strong> Same single page. Journey diagram must remain usable full-width or open to a larger view; do not hide the path.</li>
+      <li><strong>Tone match.</strong> Design should match the writeup: earned, rare, calm confidence — not hype, not playful, not mass-course marketing.</li>
+      <li><strong>Artifact is mood, not the product map.</strong> The Claude artifact can inspire atmosphere and exclusivity. Use it for direction only; the product map is this brief.</li>
+    </ol>
+
+    <h3>Out of scope for this page</h3>
+    <ul class="plain">
+      <li>Application / waitlist / referral flows</li>
+      <li>Personal invite RSVP</li>
+      <li>Scoring tables or cut-off maths</li>
+      <li>Student PII or invitee lists</li>
+      <li>Guaranteed job / stipend / funding claims</li>
+      <li>Unconfirmed claims and “top 1%” style ranking language</li>
+    </ul>
   </main>
 
   <script type="module">
