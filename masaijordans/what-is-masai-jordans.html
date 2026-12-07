@@ -76,10 +76,8 @@
     }
     .flow-max-btn:hover { border-color: var(--accent); }
     .flow-scroll {
-      overflow-x: auto;
-      overflow-y: hidden;
+      overflow: hidden;
       width: 100%;
-      -webkit-overflow-scrolling: touch;
       cursor: zoom-in;
       border: 1px solid #e2ebe5;
       border-radius: 10px;
@@ -88,15 +86,14 @@
     .flow-scroll .mermaid {
       margin: 0;
       display: block;
-      width: max-content;
-      min-width: 100%;
-      padding: 0.75rem 1rem;
+      width: 100%;
+      padding: 0.5rem 0.35rem;
     }
     .flow-scroll .mermaid svg {
       display: block;
-      max-width: none !important;
-      width: auto !important;
+      width: 100% !important;
       height: auto !important;
+      max-width: 100% !important;
     }
     .flow-lightbox {
       position: fixed;
@@ -250,7 +247,7 @@
     <h2>The journey — filter to Peak</h2>
     <div class="flow-panel" id="flow-panel">
       <div class="flow-toolbar">
-        <span>Full-width journey · scroll sideways if needed</span>
+        <span>Full-width journey · click Maximize for a larger view</span>
         <button type="button" class="flow-max-btn" id="flow-maximize" aria-haspopup="dialog">Maximize</button>
       </div>
       <div class="flow-scroll" id="flow-preview" title="Click to maximize">
@@ -345,19 +342,6 @@ flowchart LR
 
   <script type="module">
     import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: "neutral",
-      securityLevel: "loose",
-      flowchart: {
-        htmlLabels: true,
-        curve: "basis",
-        nodeSpacing: 36,
-        rankSpacing: 48,
-        padding: 16,
-        useMaxWidth: false,
-      },
-    });
 
     const lightbox = document.getElementById("flow-lightbox");
     const body = document.getElementById("flow-lightbox-body");
@@ -366,20 +350,61 @@ flowchart LR
     const closeBtn = document.getElementById("flow-close");
     const chart = document.getElementById("flow-chart");
 
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      flowchart: {
+        htmlLabels: true,
+        curve: "basis",
+        nodeSpacing: 28,
+        rankSpacing: 40,
+        padding: 12,
+        useMaxWidth: false,
+      },
+    });
+
+    const source = chart.textContent;
+    chart.removeAttribute("data-processed");
+    const { svg } = await mermaid.render("jordans-flow", source);
+    chart.innerHTML = svg;
+    chart.removeAttribute("data-processed");
+
+    function fitPreview() {
+      const el = chart.querySelector("svg");
+      if (!el) return;
+      const box = el.getBBox();
+      const pad = 16;
+      const vb = `${box.x - pad} ${box.y - pad} ${box.width + pad * 2} ${box.height + pad * 2}`;
+      el.setAttribute("viewBox", vb);
+      el.setAttribute("width", "100%");
+      el.setAttribute("height", "auto");
+      el.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      el.style.width = "100%";
+      el.style.height = "auto";
+      el.style.maxWidth = "100%";
+      el.dataset.nativeW = String(Math.ceil(box.width + pad * 2));
+      el.dataset.nativeH = String(Math.ceil(box.height + pad * 2));
+      el.dataset.viewBox = vb;
+    }
+
+    fitPreview();
+    window.addEventListener("resize", fitPreview);
+
     function openFlow() {
-      const svg = chart.querySelector("svg");
-      if (!svg) return;
-      const clone = svg.cloneNode(true);
-      const box = svg.getBBox();
-      const w = Math.ceil(box.width + 40);
-      const h = Math.ceil(box.height + 40);
-      clone.removeAttribute("style");
+      const el = chart.querySelector("svg");
+      if (!el) return;
+      const clone = el.cloneNode(true);
+      const w = Number(el.dataset.nativeW || 3200);
+      const h = Number(el.dataset.nativeH || 600);
+      const vb = el.dataset.viewBox || clone.getAttribute("viewBox");
+      clone.setAttribute("viewBox", vb);
       clone.setAttribute("width", String(w));
       clone.setAttribute("height", String(h));
-      clone.setAttribute("viewBox", `${box.x - 20} ${box.y - 20} ${w} ${h}`);
-      clone.style.maxWidth = "none";
+      clone.removeAttribute("preserveAspectRatio");
       clone.style.width = `${w}px`;
       clone.style.height = `${h}px`;
+      clone.style.maxWidth = "none";
       clone.style.minWidth = `${w}px`;
       body.innerHTML = "";
       body.appendChild(clone);
