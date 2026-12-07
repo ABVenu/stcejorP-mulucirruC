@@ -9,7 +9,7 @@
 
 ---
 
-# Section 1 — Proper writeup
+# Section 1 — About Masai Jordans
 
 ## Introduction
 
