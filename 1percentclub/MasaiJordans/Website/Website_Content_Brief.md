@@ -56,10 +56,10 @@ It is not for someone who wants to fill a form, buy a seat, or get a job guarant
 ## The journey — filter to Peak
 
 ```mermaid
-flowchart LR
-  A[All Masai learners] --> B{The Scouting: Initial Filtration}
+flowchart TD
+  A[All Masai learners] --> B{The Scouting<br/>Initial Filtration}
   B -->|No| Z[Not in Masai Jordans race]
-  B -->|Yes| C[Scored on real work: sessions, submissions, evaluations, consistency]
+  B -->|Yes| C[Scored on real work<br/>sessions · submissions · evaluations · consistency]
   C --> D{Earns a personal invite?}
   D -->|No| Z
   D -->|Yes| E[Invite]
@@ -68,11 +68,11 @@ flowchart LR
   F -->|Accepts| H[Entrance interview]
   H --> I{Cleared?}
   I -->|No| Z
-  I -->|Yes| J[The Climb: Core Assessment]
+  I -->|Yes| J[The Climb<br/>Core Assessment]
   J --> L{Qualify and finish The Climb?}
   L -->|No| Z
   L -->|Yes| N[Becomes a Masai Jordans member]
-  N --> P[The Peak: Perks of Club]
+  N --> P[The Peak<br/>Perks of Club]
 ```
 
 ---

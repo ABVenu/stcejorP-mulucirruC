@@ -37,6 +37,29 @@
       margin: 0 auto;
       padding: 2.5rem 0 4rem;
     }
+    .flow-wrap {
+      width: min(72rem, calc(100vw - 2rem));
+      margin: 1.25rem calc(50% - 50vw + 1rem) 1.5rem;
+      padding: 1rem 1.15rem 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .flow-wrap .mermaid {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      display: flex;
+      justify-content: center;
+    }
+    .flow-wrap .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
     h1 {
       margin: 0 0 0.75rem;
       font-size: clamp(1.85rem, 4vw, 2.4rem);
@@ -94,14 +117,6 @@
     .faq dd {
       margin: 0.35rem 0 0;
     }
-    .mermaid {
-      margin: 1.25rem 0 1.5rem;
-      padding: 1rem;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow-x: auto;
-    }
     strong { font-weight: 700; }
   </style>
 </head>
@@ -147,11 +162,12 @@
     <p>It is not for someone who wants to fill a form, buy a seat, or get a job guaranteed. A Jordans invite is rare by design. If you were not invited this cycle, you are still a Masai learner — you are simply <strong>not in the Masai Jordans race</strong> for now. The only way back into the race is the same work: keep performing.</p>
 
     <h2>The journey — filter to Peak</h2>
-    <pre class="mermaid">
-flowchart LR
-  A[All Masai learners] --> B{The Scouting: Initial Filtration}
+    <div class="flow-wrap">
+      <pre class="mermaid">
+flowchart TD
+  A[All Masai learners] --> B{The Scouting<br/>Initial Filtration}
   B -->|No| Z[Not in Masai Jordans race]
-  B -->|Yes| C[Scored on real work: sessions, submissions, evaluations, consistency]
+  B -->|Yes| C[Scored on real work<br/>sessions · submissions · evaluations · consistency]
   C --> D{Earns a personal invite?}
   D -->|No| Z
   D -->|Yes| E[Invite]
@@ -160,12 +176,13 @@ flowchart LR
   F -->|Accepts| H[Entrance interview]
   H --> I{Cleared?}
   I -->|No| Z
-  I -->|Yes| J[The Climb: Core Assessment]
+  I -->|Yes| J[The Climb<br/>Core Assessment]
   J --> L{Qualify and finish The Climb?}
   L -->|No| Z
   L -->|Yes| N[Becomes a Masai Jordans member]
-  N --> P[The Peak: Perks of Club]
-    </pre>
+  N --> P[The Peak<br/>Perks of Club]
+      </pre>
+    </div>
 
     <h2>The Scouting (Initial Filtration)</h2>
     <p>We do not take applications. First comes <strong>Initial Filtration</strong>. A learner is scored only when their course data for this run is complete. Missing data means they are <strong>not in the Masai Jordans race</strong>.</p>
@@ -228,7 +245,19 @@ flowchart LR
 
   <script type="module">
     import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "neutral",
+      securityLevel: "loose",
+      flowchart: {
+        htmlLabels: true,
+        curve: "basis",
+        nodeSpacing: 28,
+        rankSpacing: 36,
+        padding: 12,
+        useMaxWidth: true,
+      },
+    });
   </script>
 </body>
 </html>
