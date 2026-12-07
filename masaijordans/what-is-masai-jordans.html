@@ -37,29 +37,102 @@
       margin: 0 auto;
       padding: 2.5rem 0 4rem;
     }
-    .flow-wrap {
-      width: min(72rem, calc(100vw - 2rem));
-      margin: 1.25rem calc(50% - 50vw + 1rem) 1.5rem;
-      padding: 1rem 1.15rem 1.25rem;
+    .flow-panel {
+      position: relative;
+      margin: 1.25rem 0 1.5rem;
+      padding: 2.5rem 0.85rem 0.85rem;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
+    }
+    .flow-actions {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      z-index: 2;
+    }
+    .flow-max-btn {
+      font-family: sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f3f8f5;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      cursor: pointer;
+    }
+    .flow-max-btn:hover { border-color: var(--accent); }
+    .flow-scroll {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      cursor: zoom-in;
     }
-    .flow-wrap .mermaid {
+    .flow-scroll .mermaid {
       margin: 0;
-      padding: 0;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
-      display: flex;
-      justify-content: center;
+      display: inline-block;
+      min-width: max-content;
     }
-    .flow-wrap .mermaid svg {
-      max-width: 100%;
+    .flow-scroll .mermaid svg {
+      max-width: none;
       height: auto;
     }
+    .flow-hint {
+      margin: 0.55rem 0 0;
+      font-family: sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .flow-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      background: rgba(8, 20, 14, 0.88);
+      padding: 1rem;
+    }
+    .flow-lightbox.open { display: flex; }
+    .flow-lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
+      font-family: sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .flow-lightbox-close {
+      font-family: sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      cursor: pointer;
+    }
+    .flow-lightbox-body {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flow-lightbox-body .mermaid,
+    .flow-lightbox-body svg {
+      max-width: none;
+      width: auto;
+      height: auto;
+    }
+    body.flow-open { overflow: hidden; }
     h1 {
       margin: 0 0 0.75rem;
       font-size: clamp(1.85rem, 4vw, 2.4rem);
@@ -162,9 +235,13 @@
     <p>It is not for someone who wants to fill a form, buy a seat, or get a job guaranteed. A Jordans invite is rare by design. If you were not invited this cycle, you are still a Masai learner — you are simply <strong>not in the Masai Jordans race</strong> for now. The only way back into the race is the same work: keep performing.</p>
 
     <h2>The journey — filter to Peak</h2>
-    <div class="flow-wrap">
-      <pre class="mermaid">
-flowchart TD
+    <div class="flow-panel" id="flow-panel">
+      <div class="flow-actions">
+        <button type="button" class="flow-max-btn" id="flow-maximize" aria-haspopup="dialog">Maximize</button>
+      </div>
+      <div class="flow-scroll" id="flow-preview" title="Click to maximize">
+        <pre class="mermaid" id="flow-chart">
+flowchart LR
   A[All Masai learners] --> B{The Scouting<br/>Initial Filtration}
   B -->|No| Z[Not in Masai Jordans race]
   B -->|Yes| C[Scored on real work<br/>sessions · submissions · evaluations · consistency]
@@ -181,7 +258,17 @@ flowchart TD
   L -->|No| Z
   L -->|Yes| N[Becomes a Masai Jordans member]
   N --> P[The Peak<br/>Perks of Club]
-      </pre>
+        </pre>
+      </div>
+      <p class="flow-hint">Scroll sideways, or click Maximize to open full screen.</p>
+    </div>
+
+    <div class="flow-lightbox" id="flow-lightbox" role="dialog" aria-modal="true" aria-label="Journey diagram maximized" hidden>
+      <div class="flow-lightbox-bar">
+        <span>The journey — filter to Peak</span>
+        <button type="button" class="flow-lightbox-close" id="flow-close">Close</button>
+      </div>
+      <div class="flow-lightbox-body" id="flow-lightbox-body"></div>
     </div>
 
     <h2>The Scouting (Initial Filtration)</h2>
@@ -252,11 +339,46 @@ flowchart TD
       flowchart: {
         htmlLabels: true,
         curve: "basis",
-        nodeSpacing: 28,
-        rankSpacing: 36,
-        padding: 12,
-        useMaxWidth: true,
+        nodeSpacing: 36,
+        rankSpacing: 48,
+        padding: 16,
+        useMaxWidth: false,
       },
+    });
+
+    const lightbox = document.getElementById("flow-lightbox");
+    const body = document.getElementById("flow-lightbox-body");
+    const preview = document.getElementById("flow-preview");
+    const openBtn = document.getElementById("flow-maximize");
+    const closeBtn = document.getElementById("flow-close");
+    const chart = document.getElementById("flow-chart");
+
+    function openFlow() {
+      const svg = chart.querySelector("svg");
+      if (!svg) return;
+      body.innerHTML = "";
+      body.appendChild(svg.cloneNode(true));
+      lightbox.hidden = false;
+      lightbox.classList.add("open");
+      document.body.classList.add("flow-open");
+      closeBtn.focus();
+    }
+
+    function closeFlow() {
+      lightbox.classList.remove("open");
+      lightbox.hidden = true;
+      body.innerHTML = "";
+      document.body.classList.remove("flow-open");
+    }
+
+    openBtn.addEventListener("click", openFlow);
+    preview.addEventListener("click", openFlow);
+    closeBtn.addEventListener("click", closeFlow);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeFlow();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) closeFlow();
     });
   </script>
 </body>

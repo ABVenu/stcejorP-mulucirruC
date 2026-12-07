@@ -56,7 +56,7 @@ It is not for someone who wants to fill a form, buy a seat, or get a job guarant
 ## The journey — filter to Peak
 
 ```mermaid
-flowchart TD
+flowchart LR
   A[All Masai learners] --> B{The Scouting<br/>Initial Filtration}
   B -->|No| Z[Not in Masai Jordans race]
   B -->|Yes| C[Scored on real work<br/>sessions · submissions · evaluations · consistency]
