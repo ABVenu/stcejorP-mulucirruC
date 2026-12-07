@@ -64,18 +64,46 @@
     }
     .flow-max-btn:hover { border-color: var(--accent); }
     .flow-scroll {
-      overflow-x: auto;
+      position: relative;
+      overflow: auto;
+      max-height: 22rem;
       -webkit-overflow-scrolling: touch;
       cursor: zoom-in;
+      border: 1px solid #e2ebe5;
+      border-radius: 10px;
+      background:
+        linear-gradient(to right, #fff 70%, rgba(255,255,255,0)) left center / 2rem 100% no-repeat,
+        linear-gradient(to left, #fff 70%, rgba(255,255,255,0)) right center / 2.5rem 100% no-repeat,
+        #fff;
+      background-attachment: local, local, local;
+    }
+    .flow-scroll::after {
+      content: "→ scroll";
+      position: sticky;
+      float: right;
+      top: 0.55rem;
+      right: 0.55rem;
+      margin-right: 0.35rem;
+      font-family: sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: #eef5f0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.25rem 0.55rem;
+      pointer-events: none;
     }
     .flow-scroll .mermaid {
       margin: 0;
       display: inline-block;
       min-width: max-content;
+      padding: 1rem 1.25rem;
     }
     .flow-scroll .mermaid svg {
-      max-width: none;
-      height: auto;
+      max-width: none !important;
+      width: auto !important;
+      height: auto !important;
     }
     .flow-hint {
       margin: 0.55rem 0 0;
@@ -121,16 +149,14 @@
       overflow: auto;
       background: #fff;
       border-radius: 14px;
-      padding: 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 1.5rem;
     }
-    .flow-lightbox-body .mermaid,
     .flow-lightbox-body svg {
-      max-width: none;
-      width: auto;
-      height: auto;
+      display: block;
+      max-width: none !important;
+      width: auto !important;
+      height: auto !important;
+      min-width: 2800px;
     }
     body.flow-open { overflow: hidden; }
     h1 {
@@ -356,8 +382,20 @@ flowchart LR
     function openFlow() {
       const svg = chart.querySelector("svg");
       if (!svg) return;
+      const clone = svg.cloneNode(true);
+      const box = svg.getBBox();
+      const w = Math.ceil(box.width + 40);
+      const h = Math.ceil(box.height + 40);
+      clone.removeAttribute("style");
+      clone.setAttribute("width", String(w));
+      clone.setAttribute("height", String(h));
+      clone.setAttribute("viewBox", `${box.x - 20} ${box.y - 20} ${w} ${h}`);
+      clone.style.maxWidth = "none";
+      clone.style.width = `${w}px`;
+      clone.style.height = `${h}px`;
+      clone.style.minWidth = `${w}px`;
       body.innerHTML = "";
-      body.appendChild(svg.cloneNode(true));
+      body.appendChild(clone);
       lightbox.hidden = false;
       lightbox.classList.add("open");
       document.body.classList.add("flow-open");
