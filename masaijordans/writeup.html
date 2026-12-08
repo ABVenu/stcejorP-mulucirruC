@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masai Jordans — Writeup</title>
+  <style>
+    :root {
+      --bg: #eef5f0;
+      --ink: #0f3d2c;
+      --muted: #5c6f64;
+      --line: #c5d9ce;
+      --card: #fff;
+      --accent: #1f6b4a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }
+    header {
+      padding: 1.25rem 1.5rem;
+      background: var(--ink);
+    }
+    header a {
+      color: #fff;
+      font-family: sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    main {
+      width: min(46rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+    .flow-panel {
+      position: relative;
+      width: 100vw;
+      max-width: 100vw;
+      margin: 1.25rem 0 1.75rem;
+      margin-left: calc(50% - 50vw);
+      padding: 0.75rem 1rem 0.85rem;
+      background: var(--card);
+      border-block: 1px solid var(--line);
+      border-inline: 0;
+      border-radius: 0;
+      box-sizing: border-box;
+    }
+    .flow-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .flow-toolbar span {
+      font-family: sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .flow-max-btn {
+      font-family: sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f3f8f5;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .flow-max-btn:hover { border-color: var(--accent); }
+    .flow-scroll {
+      overflow: hidden;
+      width: 100%;
+      cursor: zoom-in;
+      border: 1px solid #e2ebe5;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .flow-scroll .mermaid {
+      margin: 0;
+      display: block;
+      width: 100%;
+      padding: 0.5rem 0.35rem;
+    }
+    .flow-scroll .mermaid svg {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+      max-width: 100% !important;
+    }
+    .flow-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      background: rgba(8, 20, 14, 0.88);
+      padding: 1rem;
+    }
+    .flow-lightbox.open { display: flex; }
+    .flow-lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
+      font-family: sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .flow-lightbox-close {
+      font-family: sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      cursor: pointer;
+    }
+    .flow-lightbox-body {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .flow-lightbox-body svg {
+      display: block;
+      max-width: none !important;
+      width: auto !important;
+      height: auto !important;
+      min-width: 2800px;
+    }
+    body.flow-open { overflow: hidden; }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.85rem, 4vw, 2.4rem);
+      line-height: 1.15;
+    }
+    h2 {
+      margin: 2.25rem 0 0.85rem;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+    p, li { margin: 0 0 0.9rem; }
+    .meta, .refs {
+      font-family: sans-serif;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta {
+      margin: 0 0 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .refs {
+      margin: 0 0 1.5rem;
+      padding: 1rem 1.15rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .refs strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 0.55rem;
+      font-family: sans-serif;
+    }
+    .refs a {
+      color: var(--accent);
+      word-break: break-word;
+    }
+    .refs ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+    .refs li { margin-bottom: 0.4rem; }
+    ol { padding-left: 1.25rem; }
+    ul.plain {
+      list-style: disc;
+      padding-left: 1.25rem;
+      margin: 0 0 1rem;
+    }
+    .faq dt {
+      font-family: sans-serif;
+      font-weight: 700;
+      margin-top: 1.15rem;
+    }
+    .faq dd {
+      margin: 0.35rem 0 0;
+    }
+    strong { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./index.html">Masai Jordans</a>
+  </header>
+  <main>
+    <h1>What is Masai Jordans?</h1>
+    <p class="meta">The Scouting (Initial Filtration) · The Climb (Core Assessment) · The Peak (Perks of Club)</p>
+
+    <div class="refs">
+      <strong>Linked references</strong>
+      <ul>
+        <li>Design direction (Claude artifact): <a href="https://claude.ai/artifact/KqQN9ZDBsJRPFX5SDPxSv8" target="_blank" rel="noopener">claude.ai/artifact/…</a></li>
+        <li>Presentation (PPT): <a href="../1percentclub/MasaiJordans/v1/Masai_Jordans_Presentation.html">Masai Jordans Presentation</a></li>
+      </ul>
+    </div>
+
+    <h2>Introduction</h2>
+    <p>Masai is built with people who put their trust in the work. They showed up. They stayed consistent. They finished what they started. They did not wait to be asked twice.</p>
+    <p><strong>Masai Jordans</strong> exists to honour that. It is Masai’s most exclusive recognition — a prestigious, invite-only club for learners whose dedication, consistency, and craft already showed during their learning. Entry is rare. Membership is earned. The room is small on purpose.</p>
+
+    <h2>Why the name</h2>
+    <p>The name draws its spirit from a story that has inspired people who refuse to stop when the first door closes.</p>
+    <p>Michael Jordan was cut from his school team at fifteen. He went home, shut the door, and then he worked until no coach could leave him off a list again. Years later, with three seconds on the clock and the game down by one, nobody wondered who would take the last shot. Nobody applies for that shot. The ball goes to whoever is ready.</p>
+    <p>That same fire — get cut, get up, earn the next chance through work — is the inspiration behind <strong>Masai Jordans</strong>. It is for the learner who has been ready in the work — sessions, assignments, evaluations, consistency — long before anyone sent a message.</p>
+
+    <h2>What Masai Jordans is</h2>
+    <p><strong>Masai Jordans</strong> is Masai’s <strong>exclusive, invite-only club</strong> for learners who earned it through their work. It is a mark of distinction inside Masai — not open enrolment, not a mass program, and not a badge anyone can request.</p>
+    <p>It is not a new course. It is not a certificate. It is not a placement drive. It is not a membership you receive because an email arrived. Prestige here is hard-earned: few are invited, fewer clear the entrance interview, and only those who finish The Climb become members.</p>
+    <p>It is one journey in three steps:</p>
+    <ol>
+      <li><strong>The Scouting (Initial Filtration)</strong> — we find who may enter. We read real work done during the course, send an invite, and those who accept sit an <strong>entrance interview</strong>. Clear it, and you enter the Core Assessment Period.</li>
+      <li><strong>The Climb (Core Assessment)</strong> — the real Jordans proving period. Those selected prove their ability by solving real-life partner problem statements over <strong>12 weeks</strong>.</li>
+      <li><strong>The Peak (Perks of Club)</strong> — those who <strong>qualify and finish</strong> The Climb become <strong>Masai Jordans members</strong>, with the perks of the club for life.</li>
+    </ol>
+    <p>That exclusivity is visible in the numbers. From <strong>54,830</strong> unique learners in scope, <strong>5,414</strong> met eligibility across all rubrics. <strong>27</strong> posted the scores that earned a personal invitation this cycle. An invitation is a shot at the entrance interview. It is not membership.</p>
+
+    <h2>Who it is for</h2>
+    <p>It is for Masai learners who have already shown dedication and consistency during the course — the ones whose work already carries weight.</p>
+    <p>It is not for someone who wants to fill a form, buy a seat, or get a job guaranteed. A Jordans invite is rare by design. If you were not invited this cycle, you are still a Masai learner — you are simply <strong>not in the Masai Jordans race</strong> for now. The only way back into the race is the same work: keep performing.</p>
+
+    <h2>The journey — filter to Peak</h2>
+    <div class="flow-panel" id="flow-panel">
+      <div class="flow-toolbar">
+        <span>Full-width journey · click Maximize for a larger view</span>
+        <button type="button" class="flow-max-btn" id="flow-maximize" aria-haspopup="dialog">Maximize</button>
+      </div>
+      <div class="flow-scroll" id="flow-preview" title="Click to maximize">
+        <pre class="mermaid" id="flow-chart">
+flowchart LR
+  A[All Masai learners] --> B{The Scouting<br/>Initial Filtration}
+  B -->|No| Z[Not in Masai Jordans race]
+  B -->|Yes| C[Scored on real work<br/>sessions · submissions · evaluations · consistency]
+  C --> D{Earns a personal invite?}
+  D -->|No| Z
+  D -->|Yes| E[Invite]
+  E --> F{Accepts the invite?}
+  F -->|Declines or no reply| Z
+  F -->|Accepts| H[Entrance interview]
+  H --> I{Cleared?}
+  I -->|No| Z
+  I -->|Yes| J[The Climb<br/>Core Assessment]
+  J --> L{Qualify and finish The Climb?}
+  L -->|No| Z
+  L -->|Yes| N[Becomes a Masai Jordans member]
+  N --> P[The Peak<br/>Perks of Club]
+        </pre>
+      </div>
+    </div>
+
+    <div class="flow-lightbox" id="flow-lightbox" role="dialog" aria-modal="true" aria-label="Journey diagram maximized" hidden>
+      <div class="flow-lightbox-bar">
+        <span>The journey — filter to Peak</span>
+        <button type="button" class="flow-lightbox-close" id="flow-close">Close</button>
+      </div>
+      <div class="flow-lightbox-body" id="flow-lightbox-body"></div>
+    </div>
+
+    <h2>The Scouting (Initial Filtration)</h2>
+    <p>We do not take applications. First comes <strong>Initial Filtration</strong>. A learner is scored only when their course data for this run is complete. Missing data means they are <strong>not in the Masai Jordans race</strong>.</p>
+    <p>Then we read the work that is already there: sessions, submissions, evaluations, and consistency over time. We watch how you actually showed up. Then we send an <strong>invite</strong>.</p>
+    <p>Those who earn an invite receive a <strong>personal message</strong>.</p>
+    <p>The invite is to the <strong>entrance interview</strong> — a 45-minute online session. The panel looks at domain skill, reasoning, background, and fit, and runs a pressure test — follow-ups and scenarios like a real job interview: how you think, own a problem, and communicate under pressure.</p>
+    <p><strong>Clear the entrance interview</strong>, and you are allowed to enter the <strong>Core Assessment Period</strong> — The Climb.</p>
+    <p>If you do not clear it, or you were not invited, you are <strong>not in the Masai Jordans race</strong> for this cycle. There is no form and no waitlist. Keep performing. A later look, if it comes, will read the same signals.</p>
+
+    <h2>The Climb (Core Assessment)</h2>
+    <p>If you clear the entrance interview, you climb.</p>
+    <p><strong>The Climb</strong> is the <strong>Core Assessment Period</strong> — the real Jordans proving period. For <strong>12 weeks</strong>, those selected prove their ability by solving <strong>real-life partner problem statements</strong>: understand the problem, build the solution, demo the work. You are judged on approach, result, communication, and individual contribution.</p>
+    <p>You work in a weekly pod with a mentor. Every two weeks you demo in the open and take written feedback. Progress is proven in delivery, not in a certificate.</p>
+    <p>If a learner has a <strong>proven idea</strong> and can convert it into a real startup, that is encouraged. The idea must hold under the same bar: build, demo, take the evaluation.</p>
+    <p>Starting The Climb does not make you a member. You become a <strong>Masai Jordans member</strong> only if you <strong>qualify and finish</strong> the Core Assessment Period — the 12 weeks, with the required demos and evaluations.</p>
+    <p>If you do not qualify and finish, you are <strong>not in the Masai Jordans race</strong>. Membership is not awarded for starting. It is awarded for finishing.</p>
+
+    <h2>The Peak (Perks of Club)</h2>
+    <p>Those who qualify and finish The Climb become <strong>Masai Jordans members</strong>. That is <strong>The Peak</strong>. Membership is for life — a lasting place in Masai’s most exclusive circle.</p>
+    <p><strong>Perks of Club</strong></p>
+    <ul class="plain">
+      <li>Lifetime Jordans membership — summits and connect sessions reserved for this club</li>
+      <li>Lifetime mentorship — Masai cofounders and practitioners</li>
+      <li>Network — the Jordans room and the wider Masai network</li>
+      <li>Support for what comes next — a <strong>job</strong>, turning a <strong>proven idea into a venture</strong>, or <strong>higher education</strong></li>
+    </ul>
+    <p>This access is part of why the club carries weight. Summits, mentors, and connects depend on scheduling and availability. A job, a stipend, or funding is <strong>not</strong> guaranteed.</p>
+
+    <h2>What this is not</h2>
+    <ul class="plain">
+      <li>Not an application or a waitlist</li>
+      <li>Not a new course or a certificate mill</li>
+      <li>Not a placement drive</li>
+      <li>Not automatic membership because you got an email</li>
+      <li>Not a list you can buy, refer, or message your way onto</li>
+      <li>Not a guaranteed job, stipend, or funding</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <dl class="faq">
+      <dt>Who is eligible?</dt>
+      <dd>Masai School learners.</dd>
+
+      <dt>Can I apply?</dt>
+      <dd>No. Masai Jordans is invite-only.</dd>
+
+      <dt>Can I refer someone?</dt>
+      <dd>No. Masai Jordans is invite-only.</dd>
+
+      <dt>I am in placements, but I am still not invited. Why?</dt>
+      <dd>Placements and Masai Jordans use different criteria. Being in placements does not mean you are in the Masai Jordans race, and not being invited to Jordans does not change your placements status.</dd>
+
+      <dt>I am in placements. If I accept a Jordans invite, will I be moved out of placements?</dt>
+      <dd>No. Placements and Masai Jordans are separate processes. They are not linked. Accepting a Jordans invite does not remove you from placements.</dd>
+
+      <dt>If I get an invitation, am I a member of Masai Jordans?</dt>
+      <dd>No. An invite is only the start. You must clear the entrance interview, then prove yourself in the Core Assessment Period (The Climb). Only those who qualify and finish become Masai Jordans members. If you fail at any stage, you are out of the Masai Jordans race.</dd>
+    </dl>
+  </main>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    const lightbox = document.getElementById("flow-lightbox");
+    const body = document.getElementById("flow-lightbox-body");
+    const preview = document.getElementById("flow-preview");
+    const openBtn = document.getElementById("flow-maximize");
+    const closeBtn = document.getElementById("flow-close");
+    const chart = document.getElementById("flow-chart");
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      flowchart: {
+        htmlLabels: true,
+        curve: "basis",
+        nodeSpacing: 28,
+        rankSpacing: 40,
+        padding: 12,
+        useMaxWidth: false,
+      },
+    });
+
+    const source = chart.textContent;
+    chart.removeAttribute("data-processed");
+    const { svg } = await mermaid.render("jordans-writeup-flow", source);
+    chart.innerHTML = svg;
+    chart.removeAttribute("data-processed");
+
+    function fitPreview() {
+      const el = chart.querySelector("svg");
+      if (!el) return;
+      const box = el.getBBox();
+      const pad = 16;
+      const vb = `${box.x - pad} ${box.y - pad} ${box.width + pad * 2} ${box.height + pad * 2}`;
+      el.setAttribute("viewBox", vb);
+      el.setAttribute("width", "100%");
+      el.setAttribute("height", "auto");
+      el.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      el.style.width = "100%";
+      el.style.height = "auto";
+      el.style.maxWidth = "100%";
+      el.dataset.nativeW = String(Math.ceil(box.width + pad * 2));
+      el.dataset.nativeH = String(Math.ceil(box.height + pad * 2));
+      el.dataset.viewBox = vb;
+    }
+
+    fitPreview();
+    window.addEventListener("resize", fitPreview);
+
+    function openFlow() {
+      const el = chart.querySelector("svg");
+      if (!el) return;
+      const clone = el.cloneNode(true);
+      const w = Number(el.dataset.nativeW || 3200);
+      const h = Number(el.dataset.nativeH || 600);
+      const vb = el.dataset.viewBox || clone.getAttribute("viewBox");
+      clone.setAttribute("viewBox", vb);
+      clone.setAttribute("width", String(w));
+      clone.setAttribute("height", String(h));
+      clone.removeAttribute("preserveAspectRatio");
+      clone.style.width = `${w}px`;
+      clone.style.height = `${h}px`;
+      clone.style.maxWidth = "none";
+      clone.style.minWidth = `${w}px`;
+      body.innerHTML = "";
+      body.appendChild(clone);
+      lightbox.hidden = false;
+      lightbox.classList.add("open");
+      document.body.classList.add("flow-open");
+      closeBtn.focus();
+    }
+
+    function closeFlow() {
+      lightbox.classList.remove("open");
+      lightbox.hidden = true;
+      body.innerHTML = "";
+      document.body.classList.remove("flow-open");
+    }
+
+    openBtn.addEventListener("click", openFlow);
+    preview.addEventListener("click", openFlow);
+    closeBtn.addEventListener("click", closeFlow);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeFlow();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) closeFlow();
+    });
+  </script>
+</body>
+</html>
