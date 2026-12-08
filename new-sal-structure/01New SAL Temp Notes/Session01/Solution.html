@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solution: Python Basics – Print, Variables &amp; Data Types</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --paper: #f4f7fb;
+      --card: #ffffff;
+      --problem: #b45309;
+      --problem-bg: #fff7ed;
+      --idea: #0f766e;
+      --idea-bg: #f0fdfa;
+      --steps: #4338ca;
+      --steps-bg: #eef2ff;
+      --sample: #166534;
+      --sample-bg: #052e16;
+      --second: #1d4ed8;
+      --second-bg: #0b1f44;
+      --note: #7c3aed;
+      --note-bg: #f5f3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 400px at 10% -10%, #dbeafe 0%, transparent 55%),
+        radial-gradient(900px 360px at 100% 0%, #fce7f3 0%, transparent 50%),
+        var(--paper);
+      font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+      line-height: 1.55;
+    }
+    header { padding: 36px 20px 28px; background: linear-gradient(120deg, #0f172a 0%, #1e3a5f 55%, #0f766e 100%); color: #f8fafc; }
+    header .wrap, main, footer .wrap { max-width: 920px; margin: 0 auto; }
+    main { padding: 28px 20px 64px; }
+    header h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }
+    header p { margin: 0; max-width: 720px; color: #dbe7f5; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); font-size: 0.82rem; }
+    .chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    nav.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+    nav.jump a { text-decoration: none; color: #0f172a; background: #fff; border: 2px solid var(--q, #94a3b8); border-radius: 999px; padding: 4px 10px; font-size: 0.82rem; font-weight: 700; }
+    .part { margin: 8px 0 18px; padding: 16px 18px; border-radius: 14px; color: #fff; }
+    .part.a { background: linear-gradient(90deg, #9a3412, #ea580c); }
+    .part.b { background: linear-gradient(90deg, #1e3a8a, #2563eb); }
+    .part h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .part p { margin: 0; }
+    article.q { background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); border-top: 8px solid var(--q); }
+    article.q h3 { margin: 0; padding: 16px 20px 8px; font-size: 1.35rem; }
+    article.q h3 span { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 8px; background: var(--q); color: #fff; font-size: 0.85rem; vertical-align: 2px; }
+    .block { margin: 12px 18px; padding: 12px 14px; border-radius: 12px; }
+    .block h4 { margin: 0 0 6px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .block p:last-child, .block ol:last-child, .block ul:last-child { margin-bottom: 0; }
+    .problem { background: var(--problem-bg); border-left: 5px solid var(--problem); }
+    .problem h4 { color: var(--problem); }
+    .idea { background: var(--idea-bg); border-left: 5px solid var(--idea); }
+    .idea h4 { color: var(--idea); }
+    .steps { background: var(--steps-bg); border-left: 5px solid var(--steps); }
+    .steps h4 { color: var(--steps); }
+    .note { background: var(--note-bg); border-left: 5px solid var(--note); }
+    .note h4 { color: var(--note); }
+    .code-wrap, .run { margin: 12px 18px 16px; border-radius: 12px; overflow: hidden; }
+    .code-wrap h4, .run h4 { margin: 0; padding: 8px 14px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #e2e8f0; }
+    .code-wrap { background: #0f172a; }
+    .code-wrap h4 { background: #1e293b; color: #f8fafc; }
+    .sample h4 { background: #14532d; }
+    .sample { background: var(--sample-bg); }
+    .second h4 { background: #1e3a8a; }
+    .second { background: var(--second-bg); }
+    pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; color: #e2e8f0; font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace; font-size: 0.92rem; line-height: 1.5; }
+    code .kw { color: #c4b5fd; }
+    code .fn { color: #7dd3fc; }
+    code .str { color: #86efac; }
+    code .num { color: #fdba74; }
+    code .cmt { color: #94a3b8; }
+    .break { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin: 22px 4px; color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
+    .break .line { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--from), var(--to)); }
+    footer { padding: 0 20px 28px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Solution: Python Basics – Print, Variables &amp; Data Types</h1>
+      <div class="legend">
+        <span class="chip"><i style="background:#b45309"></i>Problem</span>
+        <span class="chip"><i style="background:#0f766e"></i>Idea</span>
+        <span class="chip"><i style="background:#4338ca"></i>Steps</span>
+        <span class="chip"><i style="background:#0f172a"></i>Code</span>
+        <span class="chip"><i style="background:#166534"></i>Sample run</span>
+        <span class="chip"><i style="background:#1d4ed8"></i>Another value</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <nav class="jump" aria-label="Questions">
+      <a style="--q:#0d9488" href="#q1">Q1</a>
+      <a style="--q:#d97706" href="#q2">Q2</a>
+      <a style="--q:#7c3aed" href="#q3">Q3</a>
+      <a style="--q:#e11d48" href="#q4">Q4</a>
+      <a style="--q:#059669" href="#q5">Q5</a>
+      <a style="--q:#2563eb" href="#q6">Q6</a>
+    </nav>
+    <article class="q" id="q1" style="--q:#0d9488">
+      <h3><span>Q1</span>Print Hello World</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Write a Python program that prints <code>Hello World</code>.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p><code>print()</code> sends text to the screen. The words inside the quotes are the message.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Call <code>print()</code> once.</li>
+          <li>Put <code>Hello World</code> inside quotes.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">print(&quot;Hello World&quot;)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Hello World</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#0d9488; --to:#d97706"><span>Q1</span><span class="line"></span><span>Q2</span></div>
+    <article class="q" id="q2" style="--q:#d97706">
+      <h3><span>Q2</span>Comments and Two Messages</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Start with a comment that says what the program does. Then print <code>Welcome to Python</code>, and print <code>This is Session 1</code> on the next line.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>A line that starts with <code>#</code> is a comment. Python skips it. Each <code>print()</code> starts its own line.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Write a <code>#</code> comment that describes the program.</li>
+          <li>Print <code>Welcome to Python</code>.</li>
+          <li>Print <code>This is Session 1</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python"># This program prints two welcome lines.
+print(&quot;Welcome to Python&quot;)
+print(&quot;This is Session 1&quot;)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Welcome to Python
+This is Session 1</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#d97706; --to:#7c3aed"><span>Q2</span><span class="line"></span><span>Q3</span></div>
+    <article class="q" id="q3" style="--q:#7c3aed">
+      <h3><span>Q3</span>Declare Variables and Print Them</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>student_name</code> as <code>"Meera"</code> and <code>roll_number</code> as <code>42</code>. Print each variable on its own line.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>A variable is a name for a stored value. Print the name, not the value in quotes, so Python shows what is stored.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Store <code>"Meera"</code> in <code>student_name</code>.</li>
+          <li>Store <code>42</code> in <code>roll_number</code>.</li>
+          <li>Print <code>student_name</code>, then print <code>roll_number</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">student_name = &quot;Meera&quot;
+roll_number = 42
+print(student_name)
+print(roll_number)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Meera
+42</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: student_name = &quot;Ravi&quot;, roll_number = 7</h4>
+        <pre>Ravi
+7</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#7c3aed; --to:#e11d48"><span>Q3</span><span class="line"></span><span>Q4</span></div>
+    <article class="q" id="q4" style="--q:#e11d48">
+      <h3><span>Q4</span>Store a New Value in the Same Variable</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>counter_number</code> as <code>3</code>, print it, store <code>7</code> in the same name, and print it again.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>Assigning a new value to the same name replaces the old value. The first print still shows <code>3</code>, because that print happens before the new assignment.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Store <code>3</code> in <code>counter_number</code> and print it.</li>
+          <li>Store <code>7</code> in <code>counter_number</code>.</li>
+          <li>Print <code>counter_number</code> again.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">counter_number = 3
+print(counter_number)
+counter_number = 7
+print(counter_number)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>3
+7</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: counter_number = 1, then counter_number = 4</h4>
+        <pre>1
+4</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#e11d48; --to:#059669"><span>Q4</span><span class="line"></span><span>Q5</span></div>
+    <article class="q" id="q5" style="--q:#059669">
+      <h3><span>Q5</span>Data Types and type()</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>visitor_name = "Meera"</code>, <code>marks = 81</code>, <code>fee = 99.5</code>, and <code>has_id = True</code>. Print the four values, then print the type of each one.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p><code>str</code> is text, <code>int</code> is a whole number, <code>float</code> is a decimal number, and <code>bool</code> is <code>True</code> or <code>False</code>. <code>type()</code> reports which kind of value a name holds.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare the four variables.</li>
+          <li>Print each value with its own <code>print()</code>.</li>
+          <li>Print <code>type(visitor_name)</code>, <code>type(marks)</code>, <code>type(fee)</code>, and <code>type(has_id)</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">visitor_name = &quot;Meera&quot;
+marks = 81
+fee = 99.5
+has_id = True
+print(visitor_name)
+print(marks)
+print(fee)
+print(has_id)
+print(type(visitor_name))
+print(type(marks))
+print(type(fee))
+print(type(has_id))</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Meera
+81
+99.5
+True
+&lt;class &#x27;str&#x27;&gt;
+&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;
+&lt;class &#x27;bool&#x27;&gt;</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: visitor_name = &quot;Arun&quot;, marks = 70, fee = 12.0, has_id = False</h4>
+        <pre>Arun
+70
+12.0
+False
+&lt;class &#x27;str&#x27;&gt;
+&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;
+&lt;class &#x27;bool&#x27;&gt;</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#059669; --to:#2563eb"><span>Q5</span><span class="line"></span><span>Q6</span></div>
+    <article class="q" id="q6" style="--q:#2563eb">
+      <h3><span>Q6</span>Convert a Declared Value and Join Text</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>marks_text = "81"</code> and <code>fee_text = "99.5"</code>. Convert them with <code>int()</code> and <code>float()</code>, print the values and their types, then print <code>Marks: </code> joined with <code>str(marks)</code>.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>Text that looks like a number is still a <code>str</code> until you convert it. <code>int()</code> makes a whole number and <code>float()</code> makes a decimal. Joining text with <code>+</code> needs both sides to be strings, so convert the number back with <code>str()</code>.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>marks_text</code> and <code>fee_text</code>.</li>
+          <li>Store <code>int(marks_text)</code> in <code>marks</code> and <code>float(fee_text)</code> in <code>fee</code>.</li>
+          <li>Print <code>marks</code> and <code>fee</code>, then print the type of each.</li>
+          <li>Print <code>"Marks: " + str(marks)</code> in one <code>print()</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">marks_text = &quot;81&quot;
+fee_text = &quot;99.5&quot;
+marks = int(marks_text)
+fee = float(fee_text)
+print(marks)
+print(fee)
+print(type(marks))
+print(type(fee))
+print(&quot;Marks: &quot; + str(marks))</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>81
+99.5
+&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;
+Marks: 81</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: marks_text = &quot;90&quot;, fee_text = &quot;10.5&quot;</h4>
+        <pre>90
+10.5
+&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;
+Marks: 90</pre>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">Session 01 solution. Open this file in any browser. No internet connection is required.</div>
+  </footer>
+
+  <script>
+    const keywords = ["and", "elif", "else", "for", "if", "in", "not", "or", "while", "True", "False"];
+    const functions = ["print", "int", "float", "str", "type", "abs", "len", "range", "lower"];
+    document.querySelectorAll("code.python").forEach((block) => {
+      let text = block.textContent
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      const comments = [];
+      text = text.replace(/(#.*)$/gm, (match) => {
+        comments.push(match);
+        return "@@C" + (comments.length - 1) + "@@";
+      });
+      const strings = [];
+      text = text.replace(/(&quot;.*?&quot;|"[^"]*"|'[^']*')/g, (match) => {
+        strings.push(match);
+        return "@@S" + (strings.length - 1) + "@@";
+      });
+      text = text.replace(/\b(\d+)\b/g, '<span class="num">$1</span>');
+      keywords.forEach((word) => {
+        text = text.replace(new RegExp("\\b(" + word + ")\\b", "g"), '<span class="kw">$1</span>');
+      });
+      functions.forEach((word) => {
+        text = text.replace(new RegExp("\\b(" + word + ")\\b", "g"), '<span class="fn">$1</span>');
+      });
+      text = text.replace(/@@S(\d+)@@/g, (_, i) => '<span class="str">' + strings[Number(i)] + "</span>");
+      text = text.replace(/@@C(\d+)@@/g, (_, i) => '<span class="cmt">' + comments[Number(i)] + "</span>");
+      block.innerHTML = text;
+    });
+  </script>
+
+</body>
+</html>

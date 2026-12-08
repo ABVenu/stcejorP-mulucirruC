@@ -1,0 +1,222 @@
+questionType,contentType,contentBody,intAnswer,prepTime(in_seconds),floatAnswer.max,floatAnswer.min,fitbAnswer,mcscAnswer,subjectiveAnswer,option.1,option.2,option.3,option.4,mcmcAnswer,tagRelationships,difficultyLevel,answerExplanationType,answerExplanation
+mcsc,markdown,"```python
+add_10 = lambda x: x + 10
+print(add_10(7))
+```",,,,,,3,,`7`,`10`,`17`,`None`,,6ad1ecd1fcc3d18a25f6f09d,0,markdown,"The lambda returns `x + 10`. When `x` is `7`, the result is `17`.
+
+**Why other options are wrong:**
+- Option 1: That is the argument, not the return value.
+- Option 2: Ten is added to seven, not returned alone.
+- Option 4: A lambda with an expression returns that value, not `None`."
+mcsc,markdown,"```python
+multiply = lambda x, y: x * y
+print(multiply(4, 5))
+```",,,,,,2,,`9`,`20`,`45`,A `TypeError`,,6ad1ecd1fcc3d18a25f6f09d,0,markdown,"Both arguments are used in the expression `x * y`, so `4 * 5` is `20`.
+
+**Why other options are wrong:**
+- Option 1: That would be addition, not multiplication.
+- Option 3: `45` would be `9 * 5`, not `4 * 5`.
+- Option 4: Two arguments match the two parameters in the lambda."
+mcsc,markdown,"```python
+square = lambda n: n * n
+print(square(6))
+```",,,,,,2,,`12`,`36`,`6`,`None`,,6ad1ecd1fcc3d18a25f6f09d,0,markdown,"The expression `n * n` with `n = 6` evaluates to `36`.
+
+**Why other options are wrong:**
+- Option 1: Doubling would be `n + n`, not squaring.
+- Option 3: The argument is not what gets printed.
+- Option 4: The lambda returns the expression value."
+mcsc,markdown,"```python
+def greet():
+    return ""Hello""
+
+quick = lambda: ""Hello""
+print(quick())
+```",,,,,,1,,The screen shows `Hello` once from `quick()`,`quick()` raises an error because lambda cannot return text,The screen shows `None`,"`quick` must be called as `quick(""Hello"")`",,6ad1ecd1fcc3d18a25f6f09d,0,markdown,"A zero-argument lambda can return a string. `quick()` runs the expression and prints `Hello`.
+
+**Why other options are wrong:**
+- Option 2: Returning a string from a lambda is valid.
+- Option 3: The expression value is returned, not `None`.
+- Option 4: No parameter is defined on this lambda."
+mcsc,markdown,"```python
+scores = [(""Meera"", 88), (""Arjun"", 72), (""Riya"", 91)]
+ordered = sorted(scores, key=lambda pair: pair[1])
+print(ordered[0][0])
+```",,,,,,2,,`Meera`,`Arjun`,`Riya`,`91`,,6ad1ecd1fcc3d18a25f6f09d,0.5,markdown,"Sorting by `pair[1]` orders by score ascending: `72`, then `88`, then `91`. The first name is `Arjun`.
+
+**Why other options are wrong:**
+- Option 1: Meera's score is middle in this sort order.
+- Option 3: Riya has the highest score and appears last.
+- Option 4: The print uses `[0][0]`, the first name, not a score."
+mcsc,markdown,"```python
+nums = [1, 2, 3, 4]
+doubled = list(map(lambda x: x * 2, nums))
+print(doubled)
+```",,,,,,2,,"`[1, 2, 3, 4]`","`[2, 4, 6, 8]`",A map object address only,"`[1, 4, 9, 16]`",,6ad1ecd1fcc3d18a25f6f09d,0.5,markdown,"`map` applies the lambda to each item; `list(...)` collects `[2, 4, 6, 8]`.
+
+**Why other options are wrong:**
+- Option 1: Values are transformed, not copied unchanged.
+- Option 3: Wrapping with `list` materializes the results.
+- Option 4: That pattern squares each number, not doubles."
+mcmc,markdown,Which statements about **lambda functions** are true?,,,,,,,,A lambda is an **anonymous** function defined with the `lambda` keyword,"A lambda body can contain **only one expression**, not multiple statements",You must always write `return` inside a lambda,A lambda stored in a variable can be called like `name(arguments)`,"1, 2, 4",6ad1ecd1fcc3d18a25f6f09d,0.5,markdown,"Lambda is anonymous, single-expression, and callable when assigned to a name. The expression's value is returned without a `return` keyword.
+
+**Why other options are wrong:**
+- Option 3: The expression value is returned automatically; `return` is not used in lambda syntax."
+mcmc,markdown,"```python
+d1 = {""Amit"": 95, ""Rahul"": 85, ""Arjun"": 80}
+by_score = sorted(d1.items(), key=lambda x: x[1], reverse=True)
+print(by_score[0])
+```
+
+Which statements are true?",,,,,,,,"`by_score[0]` is `('Amit', 95)` because `95` is the highest score",`key=lambda x: x[1]` tells `sorted` to compare using each pair's score,"`sorted(d1)` alone would sort by student names, not by marks",`sorted` returns a new **tuple** when the input came from `dict.items()`,"1, 2, 3",6ad1ecd1fcc3d18a25f6f09d,0.5,markdown,"`items()` yields `(name, score)` pairs. `reverse=True` puts the highest score first. Plain `sorted(d1)` sorts keys (names).
+
+**Why other options are wrong:**
+- Option 4: `sorted` always returns a **list**, even when sorting tuples."
+mcmc,markdown,"```python
+list1 = [1, 2, 3]
+list2 = [10, 20, 30]
+combined = list(map(lambda x, y: x + y, list1, list2))
+print(combined)
+```
+
+Which statements are true?",,,,,,,,"The print shows `[11, 22, 33]`",`map` can take **more than one** iterable when the function expects multiple arguments,"Without `list(...)`, `map(...)` is lazy and does not show all results as a plain list",`map` keeps only items where a condition is `True`,"1, 2, 3",6ad1ecd1fcc3d18a25f6f09d,1,markdown,"Element-wise addition pairs `1+10`, `2+20`, `3+30`. Multiple iterables and lazy map objects match the lesson.
+
+**Why other options are wrong:**
+- Option 4: Keeping items by a yes/no test is **`filter`**, not `map`."
+mcmc,markdown,"```python
+marks = [5, 10, 15, 20, 25]
+in_band = list(filter(lambda x: 10 <= x <= 20, marks))
+evens = list(filter(lambda x: x % 2 == 0, [11, 12, 13, 14]))
+```
+
+Which statements are true?",,,,,,,,"`in_band` is `[10, 15, 20]` because both `10` and `20` are included","`evens` is `[12, 14]`",The lambda in `filter` should behave like a **Boolean test** on each item,`filter` transforms every item to double its value,"1, 2, 3",6ad1ecd1fcc3d18a25f6f09d,1,markdown,"Inclusive bounds keep `10`, `15`, and `20`. Even test keeps `12` and `14`. Filter selects; it does not map to new values.
+
+**Why other options are wrong:**
+- Option 4: Doubling every item would be a **`map`** job."
+subjective,markdown,"Complete **Question 1** through **Question 10** in order.
+
+**Question 1.** `add_10 = lambda x: x + 10`. Print `add_10(5)` and `add_10(12)`.
+
+**Question 2.** `multiply = lambda a, b: a * b`. Print `multiply(3, 7)` and `multiply(6, 6)`.
+
+**Question 3.** `scores = [(""Meera"", 88), (""Arjun"", 72), (""Riya"", 91)]`; `by_marks = sorted(scores, key=lambda pair: pair[1])`. Print `by_marks`.
+
+**Question 4.** Nested `power_function = lambda n: lambda x: x ** n`; `square = power_function(2)`, `cube = power_function(3)`. Print `square(4)` and `cube(3)`.
+
+**Question 5.** `nums = [1, 2, 3, 4, 5]`; `doubled = list(map(lambda x: x * 2, nums))`. Print `doubled`.
+
+**Question 6.** `def doubled(marks):` return `marks * 2`. Print `doubled(18)` and `doubled(40)`.
+
+**Question 7.** `def is_eligible(age):` return `age >= 18`. `def driving_eligibility_test(name, age):` call `is_eligible`; return eligible / not-eligible messages (`1 year` vs `X years`). Print `driving_eligibility_test(""Meera"", 20)` and `(""Kabir"", 15)`.
+
+**Question 8.** `def canteen_bill(plates, price=40):` return `plates * price`. Print `canteen_bill(2)` and `canteen_bill(3, 55)`.
+
+**Question 9.** `def is_pass(marks):` return `marks >= 40`. `def result_note(name, marks):` call `is_pass`; return `Hello <name>, Pass` or `Retry`. Print `result_note(""Amit"", 40)`, `(""Zoe"", 39)`, `(""Riya"", 91)`.
+
+**Question 10.** `def calculate_total_price(amount, tax_rate):` return `amount + amount * tax_rate`. `def bill_summary(item, amount, tax_rate):` call helper; return `<item> total with tax: <total>`. Print three `bill_summary` lines (include zero amount and zero tax).
+
+### Sample Output
+
+```text
+15
+22
+21
+36
+[('Arjun', 72), ('Meera', 88), ('Riya', 91)]
+16
+27
+[2, 4, 6, 8, 10]
+36
+80
+Hello Meera, you are eligible to drive
+Hello Kabir, you are not eligible to drive. You can apply after 3 years.
+80
+165
+Hello Amit, Pass
+Hello Zoe, Retry
+Hello Riya, Pass
+Canteen total with tax: 590.0
+Counter total with tax: 0.0
+Tokens total with tax: 200.0
+```
+
+### Submission Instruction
+
+- Solve each question in <a href=""https://onecompiler.com/python"" target=""_blank"">OneCompiler</a> or <a href=""https://colab.research.google.com/"" target=""_blank"">Google Colab</a>.
+- After each question runs correctly, paste its code in the answer box, then add `#---------` before the next question's code.
+- Do not call `input()`.",,,,,,,,,,,,,6ad1ecd1fcc3d18a25f6f09d,0.5,markdown,"Questions 1–5: lambda, sorted key, nested lambda, map.
+
+Questions 6–10: def, helper calls in Q7, Q9, Q10; default parameter in Q8.
+
+```python
+add_10 = lambda x: x + 10
+print(add_10(5))
+print(add_10(12))
+
+multiply = lambda a, b: a * b
+print(multiply(3, 7))
+print(multiply(6, 6))
+
+scores = [(""Meera"", 88), (""Arjun"", 72), (""Riya"", 91)]
+by_marks = sorted(scores, key=lambda pair: pair[1])
+print(by_marks)
+
+power_function = lambda n: lambda x: x ** n
+square = power_function(2)
+cube = power_function(3)
+print(square(4))
+print(cube(3))
+
+nums = [1, 2, 3, 4, 5]
+doubled = list(map(lambda x: x * 2, nums))
+print(doubled)
+
+def doubled(marks):
+    return marks * 2
+
+print(doubled(18))
+print(doubled(40))
+
+def is_eligible(age):
+    return age >= 18
+
+def driving_eligibility_test(name, age):
+    if is_eligible(age):
+        return ""Hello "" + name + "", you are eligible to drive""
+    years = 18 - age
+    if years == 1:
+        return ""Hello "" + name + "", you are not eligible to drive. You can apply after 1 year.""
+    return ""Hello "" + name + "", you are not eligible to drive. You can apply after "" + str(years) + "" years.""
+
+print(driving_eligibility_test(""Meera"", 20))
+print(driving_eligibility_test(""Kabir"", 15))
+
+def canteen_bill(plates, price=40):
+    return plates * price
+
+print(canteen_bill(2))
+print(canteen_bill(3, 55))
+
+def is_pass(marks):
+    return marks >= 40
+
+def result_note(name, marks):
+    if is_pass(marks):
+        return ""Hello "" + name + "", Pass""
+    return ""Hello "" + name + "", Retry""
+
+print(result_note(""Amit"", 40))
+print(result_note(""Zoe"", 39))
+print(result_note(""Riya"", 91))
+
+def calculate_total_price(amount, tax_rate):
+    return amount + amount * tax_rate
+
+def bill_summary(item, amount, tax_rate):
+    total = calculate_total_price(amount, tax_rate)
+    return item + "" total with tax: "" + str(total)
+
+print(bill_summary(""Canteen"", 500, 0.18))
+print(bill_summary(""Counter"", 0, 0.18))
+print(bill_summary(""Tokens"", 200, 0))
+```"

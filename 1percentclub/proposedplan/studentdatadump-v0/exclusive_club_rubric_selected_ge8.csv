@@ -1,0 +1,4 @@
+selection_rank,User ID,Name,Student Code,Email,Batch Name,total_score,Agg Attendance Pct Non Ta,Live Attendance Pct Non Ta,Live Attendance Pct Ta,Rec Attendance Pct Ta,Assignment Submission Pct,Duration Spent Pct Eval,Current Cgpa,Tkt Total
+1,10012101,Piyush Chavan,iitp_sdai_2602913,piyushchavangd2004@gmail.com,IITP-SDAI-2602,8.5,100.0,92.31,51.47,0.0,100.0,99.95,9.7,50
+2,10011547,Kalaivani C D,iitp_aimltn_2602650,vani183@gmail.com,IITP-AIMLTN-2602,8.25,100.0,97.87,95.83,0.0,100.0,99.95,6.97,27
+3,10003840,Tirthankar Biswas,bitsom_ftai_2601142,tirthankar_biswas@yahoo.com,BITSoM-FTAI-2601,8.0,100.0,84.78,9.32,0.85,100.0,97.91,8.25,30

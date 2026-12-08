@@ -1,0 +1,299 @@
+questionType,contentType,contentBody,intAnswer,prepTime(in_seconds),floatAnswer.max,floatAnswer.min,fitbAnswer,mcscAnswer,subjectiveAnswer,option.1,option.2,option.3,option.4,mcmcAnswer,tagRelationships,difficultyLevel,answerExplanationType,answerExplanation
+mcsc,markdown,"Consider:
+
+```python
+def show_welcome():
+    print(""Welcome to the canteen counter"")
+
+show_welcome()
+show_welcome()
+```
+
+What does the code display?",,,,,,3,,Nothing prints because `def` only stores the job,The welcome line prints once,The welcome line prints twice,"A `TypeError`, because `show_welcome` needs an argument",,6ad1ecbd7d52f9a186c03c93,0,markdown,"`define` stores the function. Each call with `()` runs the body, so the print runs twice.
+
+**Why other options are wrong:**
+- Option 1: Calls run the body; the definition alone stays quiet.
+- Option 2: There are two separate calls.
+- Option 4: The function lists no parameters, so no argument is required."
+mcsc,markdown,"```python
+def greet(name):
+    print(""Hello "" + name)
+
+greet(""Meera"")
+```
+
+What is `name` in the definition, and what is `""Meera""` in the call?",,,,,,2,,Both are arguments,"`name` is a parameter; `""Meera""` is an argument","`name` is an argument; `""Meera""` is a parameter",Both are parameters,,6ad1ecbd7d52f9a186c03c93,0,markdown,"Names in `def greet(name)` are parameters. Values passed at the call, such as `""Meera""`, are arguments.
+
+**Why other options are wrong:**
+- Option 1: The definition line holds the parameter name, not an argument.
+- Option 3: The roles are reversed.
+- Option 4: The call supplies the argument value."
+mcsc,markdown,"```python
+def doubled(marks):
+    return marks * 2
+
+print(doubled(18))
+```",,,,,,2,,`18`,`36`,`None`,A `TypeError`,,6ad1ecbd7d52f9a186c03c93,0,markdown,"`return marks * 2` sends `36` back when `marks` is `18`. The outer `print` shows that value.
+
+**Why other options are wrong:**
+- Option 1: The function doubles the input.
+- Option 3: `None` appears only when there is no `return` with a value.
+- Option 4: Multiplying an integer by `2` is valid."
+mcsc,markdown,"```python
+def doubled(marks):
+    marks * 2
+
+print(doubled(18))
+```",,,,,,3,,`36`,`18`,`None`,Nothing prints,,6ad1ecbd7d52f9a186c03c93,0,markdown,"The multiplication runs, but without `return` the function finishes with `None`. `print` displays `None`.
+
+**Why other options are wrong:**
+- Option 1: The result is not sent back to the caller.
+- Option 2: The argument is not what gets printed.
+- Option 4: `print(doubled(18))` still runs and shows `None`."
+mcsc,markdown,"```python
+def calculate_area(length, width):
+    return length * width
+
+print(calculate_area(5, 3))
+```",,,,,,2,,`8`,`15`,`16`,"`(5, 3)`",,6ad1ecbd7d52f9a186c03c93,0.5,markdown,"Arguments fill `length` then `width` in order. `5 * 3` is `15`.
+
+**Why other options are wrong:**
+- Option 1: That would be addition, not multiplication.
+- Option 3: `16` is the perimeter `2 * (5 + 3)`, not the area.
+- Option 4: The function returns a number, not a tuple of the inputs."
+mcsc,markdown,"```python
+def canteen_bill(plates, price=40):
+    return plates * price
+
+print(canteen_bill(2))
+print(canteen_bill(2, 55))
+```",,,,,,1,,`80` then `110`,`40` then `55`,`80` then `80`,A `TypeError` on the first print,,6ad1ecbd7d52f9a186c03c93,0.5,markdown,"The first call uses the default `price=40`, so `2 * 40` is `80`. The second call passes `55`, so `2 * 55` is `110`.
+
+**Why other options are wrong:**
+- Option 2: `plates` is still `2` in both calls.
+- Option 3: The second call overrides the default price.
+- Option 4: `plates` is provided; `price` has a default."
+mcmc,markdown,"```python
+def upi_line(payer, amount, receiver):
+    return payer + "" paid Rs "" + str(amount) + "" to "" + receiver
+
+line = upi_line(""Ananya"", 250, ""Canteen"")
+```
+
+Which statements are true?",,,,,,,,"`payer`, `amount`, and `receiver` are parameters","`""Ananya""`, `250`, and `""Canteen""` are arguments in that order","`upi_line(""Canteen"", 250, ""Ananya"")` would build the same sentence as the call above",`str(amount)` is needed because `amount` is a number and the rest of the pieces are strings,"1, 2, 4",6ad1ecbd7d52f9a186c03c93,0.5,markdown,"Three parameters match three positional arguments. `str` converts the number for concatenation. Swapping argument order swaps the people in the sentence.
+
+**Why other options are wrong:**
+- Option 3: The first argument becomes `payer`, so the sentence would start with `""Canteen""`, not `""Ananya""`."
+mcmc,markdown,"```python
+def result_status(marks):
+    if marks >= 40:
+        status = ""Pass""
+    else:
+        status = ""Retry""
+    return status
+
+print(result_status(40))
+print(result_status(39))
+```
+
+Which statements are true?",,,,,,,,The first print is `Pass`,The second print is `Retry`,"`40 >= 40` is true, so the `if` branch runs for the first call",The function must print inside the body; `return` cannot send the word back,"1, 2, 3",6ad1ecbd7d52f9a186c03c93,0.5,markdown,"Boundary `40` passes. `39` takes the `else` branch. `return status` hands the chosen word to the caller.
+
+**Why other options are wrong:**
+- Option 4: `return` is the usual way to send a value back without printing inside the function."
+mcmc,markdown,"```python
+def greet_by_hour(current_hour):
+    if current_hour < 12:
+        return ""Good morning""
+    elif current_hour < 18:
+        return ""Good afternoon""
+    else:
+        return ""Good evening""
+
+print(greet_by_hour(1))
+print(greet_by_hour(17))
+print(greet_by_hour(19))
+```
+
+Which statements are true?",,,,,,,,"The three prints are `Good morning`, `Good afternoon`, and `Good evening` in that order","For `current_hour` equal to `17`, the `elif` branch runs","For `current_hour` equal to `19`, the `else` branch runs",All three `return` lines run on every call,"1, 2, 3",6ad1ecbd7d52f9a186c03c93,1,markdown,"Only one branch runs per call. `1` is morning, `17` is afternoon, `19` is evening.
+
+**Why other options are wrong:**
+- Option 4: The first matching branch ends the function; later branches are skipped."
+mcmc,markdown,"```python
+def calculate_total_price(amount, tax_rate):
+    return amount + amount * tax_rate
+
+def fee_note(marks, passing=40):
+    if marks >= passing:
+        return ""Pass""
+    else:
+        return ""Retry""
+
+print(calculate_total_price(500, 0.18))
+print(fee_note(35, 30))
+```
+
+Which statements are true?",,,,,,,,"`calculate_total_price(500, 0.18)` prints `590.0`",`0.18` means eighteen percent as a decimal rate,"`fee_note(35, 30)` prints `Pass` because `35 >= 30`","`fee_note(35, 30)` uses `passing=40` because `40` is the default","1, 2, 3",6ad1ecbd7d52f9a186c03c93,1,markdown,"`500 + 500 * 0.18` is `590.0`. The second argument `30` overrides the default passing line, so `35` passes.
+
+**Why other options are wrong:**
+- Option 4: A second argument replaces the default for that call only."
+subjective,markdown,"Complete **Question 1** through **Question 10** in order. Define and use functions as described.
+
+**Question 1.** Define `show_welcome` with no parameters; it prints exactly `Welcome to the canteen counter`. Call `show_welcome()` twice.
+
+**Question 2.** Define `greet(name)` that prints `Hello <name>` using `+`. Call for `""Meera""` and `""Arjun""`.
+
+**Question 3.** Define `doubled(marks)` that **returns** `marks * 2`. Print `doubled(18)` and `doubled(40)`.
+
+**Question 4.** Define `broken_double(marks)` with only `marks * 2` in the body (no `return`). Print `broken_double(10)`.
+
+**Question 5.** Define `calculate_area(length, width)` that returns `length * width`. Print `calculate_area(5, 3)` and `calculate_area(10, 2)`.
+
+**Question 6.** Define `canteen_bill(plates, price=40)` that returns `plates * price`. Print `canteen_bill(2)` and `canteen_bill(2, 55)`.
+
+**Question 7.** Define `result_status(marks)` that returns `""Pass""` when `marks >= 40`, else `""Retry""`. Print `result_status(40)`, `result_status(39)`, and `result_status(91)`.
+
+**Question 8.** Define `greet_by_hour(current_hour)` for 24-hour time: morning if `< 12`, afternoon if `< 18` (`elif`), else evening. **Edge:** test hours `12` and `18` on boundaries. Print `greet_by_hour(11)`, `(12)`, `(17)`, `(18)`, `(19)` in order.
+
+**Question 9.** Define `calculate_total_price(amount, tax_rate)` returning `amount + amount * tax_rate`. **Edge:** zero tax and zero amount. Print `(500, 0.18)`, `(500, 0.05)`, `(500, 0)`, `(0, 0.18)` in order.
+
+**Question 10.** Define `fee_note(marks, passing=40)` with **`>=`** on the pass line. **Edge:** default line `40`, custom `30`, equal marks and one below. Print `fee_note(39)`, `(40)`, `(38)`, `fee_note(35, 30)`, `fee_note(30, 30)`, `fee_note(29, 30)` in order.
+
+### Sample Output
+
+```text
+Welcome to the canteen counter
+Welcome to the canteen counter
+Hello Meera
+Hello Arjun
+36
+80
+None
+15
+20
+80
+110
+Pass
+Retry
+Pass
+Good morning
+Good afternoon
+Good afternoon
+Good evening
+Good evening
+590.0
+525.0
+500.0
+0.0
+Retry
+Pass
+Retry
+Pass
+Pass
+Retry
+```
+
+### Submission Instruction
+
+- Solve each question in <a href=""https://onecompiler.com/python"" target=""_blank"">OneCompiler</a> or <a href=""https://colab.research.google.com/"" target=""_blank"">Google Colab</a>.
+- After each question runs correctly, paste its code in the answer box, then add a comment line `#---------` before the next question’s code.
+- Do not call `input()`.",,,,,,,,,,,,,6ad1ecbd7d52f9a186c03c93,0.5,markdown,"Question 1: two welcome lines.
+
+Question 2: two greet lines.
+
+Question 3: `36` and `80`.
+
+Question 4: `None` without `return`.
+
+Question 5: `15` and `20`.
+
+Question 6: `80` and `110` with default price.
+
+Question 7: Pass, Retry, Pass at boundary `40`.
+
+Question 8: morning / afternoon / afternoon / evening / evening for hours 11–19 with edges at 12 and 18.
+
+Question 9: GST totals including zero tax and zero amount.
+
+Question 10: `>=` pass line with default and custom passing marks.
+
+```python
+def show_welcome():
+    print(""Welcome to the canteen counter"")
+
+show_welcome()
+show_welcome()
+
+def greet(name):
+    print(""Hello "" + name)
+
+greet(""Meera"")
+greet(""Arjun"")
+
+def doubled(marks):
+    return marks * 2
+
+print(doubled(18))
+print(doubled(40))
+
+def broken_double(marks):
+    marks * 2
+
+print(broken_double(10))
+
+def calculate_area(length, width):
+    return length * width
+
+print(calculate_area(5, 3))
+print(calculate_area(10, 2))
+
+def canteen_bill(plates, price=40):
+    return plates * price
+
+print(canteen_bill(2))
+print(canteen_bill(2, 55))
+
+def result_status(marks):
+    if marks >= 40:
+        return ""Pass""
+    else:
+        return ""Retry""
+
+print(result_status(40))
+print(result_status(39))
+print(result_status(91))
+
+def greet_by_hour(current_hour):
+    if current_hour < 12:
+        return ""Good morning""
+    elif current_hour < 18:
+        return ""Good afternoon""
+    else:
+        return ""Good evening""
+
+print(greet_by_hour(11))
+print(greet_by_hour(12))
+print(greet_by_hour(17))
+print(greet_by_hour(18))
+print(greet_by_hour(19))
+
+def calculate_total_price(amount, tax_rate):
+    return amount + amount * tax_rate
+
+print(calculate_total_price(500, 0.18))
+print(calculate_total_price(500, 0.05))
+print(calculate_total_price(500, 0))
+print(calculate_total_price(0, 0.18))
+
+def fee_note(marks, passing=40):
+    if marks >= passing:
+        return ""Pass""
+    else:
+        return ""Retry""
+
+print(fee_note(39))
+print(fee_note(40))
+print(fee_note(38))
+print(fee_note(35, 30))
+print(fee_note(30, 30))
+print(fee_note(29, 30))
+```"

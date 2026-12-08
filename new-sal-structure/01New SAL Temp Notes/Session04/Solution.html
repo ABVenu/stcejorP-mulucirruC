@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solution: Loops, Break, Continue &amp; Nested Loops</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --paper: #f4f7fb;
+      --card: #ffffff;
+      --problem: #b45309;
+      --problem-bg: #fff7ed;
+      --idea: #0f766e;
+      --idea-bg: #f0fdfa;
+      --steps: #4338ca;
+      --steps-bg: #eef2ff;
+      --sample: #166534;
+      --sample-bg: #052e16;
+      --second: #1d4ed8;
+      --second-bg: #0b1f44;
+      --note: #7c3aed;
+      --note-bg: #f5f3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 400px at 10% -10%, #dbeafe 0%, transparent 55%),
+        radial-gradient(900px 360px at 100% 0%, #fce7f3 0%, transparent 50%),
+        var(--paper);
+      font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+      line-height: 1.55;
+    }
+    header { padding: 36px 20px 28px; background: linear-gradient(120deg, #0f172a 0%, #1e3a5f 55%, #0f766e 100%); color: #f8fafc; }
+    header .wrap, main, footer .wrap { max-width: 920px; margin: 0 auto; }
+    main { padding: 28px 20px 64px; }
+    header h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }
+    header p { margin: 0; max-width: 720px; color: #dbe7f5; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); font-size: 0.82rem; }
+    .chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    nav.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+    nav.jump a { text-decoration: none; color: #0f172a; background: #fff; border: 2px solid var(--q, #94a3b8); border-radius: 999px; padding: 4px 10px; font-size: 0.82rem; font-weight: 700; }
+    .part { margin: 8px 0 18px; padding: 16px 18px; border-radius: 14px; color: #fff; }
+    .part.a { background: linear-gradient(90deg, #9a3412, #ea580c); }
+    .part.b { background: linear-gradient(90deg, #1e3a8a, #2563eb); }
+    .part h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .part p { margin: 0; }
+    article.q { background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); border-top: 8px solid var(--q); }
+    article.q h3 { margin: 0; padding: 16px 20px 8px; font-size: 1.35rem; }
+    article.q h3 span { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 8px; background: var(--q); color: #fff; font-size: 0.85rem; vertical-align: 2px; }
+    .block { margin: 12px 18px; padding: 12px 14px; border-radius: 12px; }
+    .block h4 { margin: 0 0 6px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .block p:last-child, .block ol:last-child, .block ul:last-child { margin-bottom: 0; }
+    .problem { background: var(--problem-bg); border-left: 5px solid var(--problem); }
+    .problem h4 { color: var(--problem); }
+    .idea { background: var(--idea-bg); border-left: 5px solid var(--idea); }
+    .idea h4 { color: var(--idea); }
+    .steps { background: var(--steps-bg); border-left: 5px solid var(--steps); }
+    .steps h4 { color: var(--steps); }
+    .note { background: var(--note-bg); border-left: 5px solid var(--note); }
+    .note h4 { color: var(--note); }
+    .code-wrap, .run { margin: 12px 18px 16px; border-radius: 12px; overflow: hidden; }
+    .code-wrap h4, .run h4 { margin: 0; padding: 8px 14px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #e2e8f0; }
+    .code-wrap { background: #0f172a; }
+    .code-wrap h4 { background: #1e293b; color: #f8fafc; }
+    .sample h4 { background: #14532d; }
+    .sample { background: var(--sample-bg); }
+    .second h4 { background: #1e3a8a; }
+    .second { background: var(--second-bg); }
+    pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; color: #e2e8f0; font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace; font-size: 0.92rem; line-height: 1.5; }
+    code .kw { color: #c4b5fd; }
+    code .fn { color: #7dd3fc; }
+    code .str { color: #86efac; }
+    code .num { color: #fdba74; }
+    code .cmt { color: #94a3b8; }
+    .break { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin: 22px 4px; color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
+    .break .line { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--from), var(--to)); }
+    footer { padding: 0 20px 28px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Solution: Loops, Break, Continue &amp; Nested Loops</h1>
+      <div class="legend">
+        <span class="chip"><i style="background:#b45309"></i>Problem</span>
+        <span class="chip"><i style="background:#0f766e"></i>Idea</span>
+        <span class="chip"><i style="background:#4338ca"></i>Steps</span>
+        <span class="chip"><i style="background:#0f172a"></i>Code</span>
+        <span class="chip"><i style="background:#166534"></i>Sample run</span>
+        <span class="chip"><i style="background:#1d4ed8"></i>Another value</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <nav class="jump" aria-label="Questions">
+      <a style="--q:#0d9488" href="#q1">Q1</a>
+      <a style="--q:#d97706" href="#q2">Q2</a>
+      <a style="--q:#7c3aed" href="#q3">Q3</a>
+      <a style="--q:#e11d48" href="#q4">Q4</a>
+      <a style="--q:#059669" href="#q5">Q5</a>
+      <a style="--q:#2563eb" href="#q6">Q6</a>
+      <a style="--q:#ea580c" href="#q7">Q7</a>
+      <a style="--q:#4f46e5" href="#q8">Q8</a>
+    </nav>
+    <article class="q" id="q1" style="--q:#0d9488">
+      <h3><span>Q1</span>Print Numbers Using a Loop</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>start</code> and <code>end</code>, then print every whole number from <code>start</code> to <code>end</code> using a <code>for</code> loop.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p><code>range(start, end + 1)</code> visits every whole number from <code>start</code> through <code>end</code>. The stop value is one past <code>end</code>, so <code>end</code> itself is printed.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>start = 1</code> and <code>end = 10</code>.</li>
+          <li>Use <code>for number in range(start, end + 1)</code>.</li>
+          <li>Print <code>number</code> on each pass.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">start = 1
+end = 10
+for number in range(start, end + 1):
+    print(number)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: end = 3</h4>
+        <pre>1
+2
+3</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#0d9488; --to:#d97706"><span>Q1</span><span class="line"></span><span>Q2</span></div>
+    <article class="q" id="q2" style="--q:#d97706">
+      <h3><span>Q2</span>Sum of First N Natural Numbers</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare a positive integer <code>n</code> and print the sum of the first <code>n</code> natural numbers using a loop.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>Start a total at <code>0</code>. Add each number from 1 through <code>n</code>.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>n = 5</code> and set <code>total = 0</code>.</li>
+          <li>For each <code>i</code> in <code>range(1, n + 1)</code>, add <code>i</code> to <code>total</code>.</li>
+          <li>Print <code>Sum =</code> followed by <code>total</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">n = 5
+total = 0
+for i in range(1, n + 1):
+    total = total + i
+print(&quot;Sum =&quot;, total)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Sum = 15</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: n = 10</h4>
+        <pre>Sum = 55</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#d97706; --to:#7c3aed"><span>Q2</span><span class="line"></span><span>Q3</span></div>
+    <article class="q" id="q3" style="--q:#7c3aed">
+      <h3><span>Q3</span>Multiplication Table</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare a number and print its multiplication table from 1 to 10 using a loop.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>The multiplier runs from 1 to 10. On each pass, multiply the declared number by that multiplier.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>number = 7</code>.</li>
+          <li>For each <code>i</code> in <code>range(1, 11)</code>, print <code>number x i = product</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">number = 7
+for i in range(1, 11):
+    product = number * i
+    print(number, &quot;x&quot;, i, &quot;=&quot;, product)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: number = 4</h4>
+        <pre>4 x 1 = 4
+4 x 2 = 8
+4 x 3 = 12
+4 x 4 = 16
+4 x 5 = 20
+4 x 6 = 24
+4 x 7 = 28
+4 x 8 = 32
+4 x 9 = 36
+4 x 10 = 40</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#7c3aed; --to:#e11d48"><span>Q3</span><span class="line"></span><span>Q4</span></div>
+    <article class="q" id="q4" style="--q:#e11d48">
+      <h3><span>Q4</span>Stop at a Specific Number (Break)</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Print the whole numbers from 1 up to <code>limit</code>. Stop with <code>break</code> when the number reaches <code>stop_at</code>, and do not print <code>stop_at</code>.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p><code>break</code> leaves the loop immediately. The check comes before <code>print</code>, so 13 is never shown and the numbers after it are not visited.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>limit = 20</code> and <code>stop_at = 13</code>.</li>
+          <li>For each number from 1 through <code>limit</code>, if the number equals <code>stop_at</code>, use <code>break</code>.</li>
+          <li>Otherwise print the number.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">limit = 20
+stop_at = 13
+for number in range(1, limit + 1):
+    if number == stop_at:
+        break
+    print(number)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: stop_at = 5</h4>
+        <pre>1
+2
+3
+4</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#e11d48; --to:#059669"><span>Q4</span><span class="line"></span><span>Q5</span></div>
+    <article class="q" id="q5" style="--q:#059669">
+      <h3><span>Q5</span>Skip Multiples of 3 (Continue)</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Print the whole numbers from 1 up to <code>limit</code>. Skip every number divisible by <code>skip</code> using <code>continue</code>.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p><code>continue</code> skips the rest of the current pass. The loop does not end. The next number still gets a turn.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>limit = 20</code> and <code>skip = 3</code>.</li>
+          <li>For each number from 1 through <code>limit</code>, if <code>number % skip == 0</code>, use <code>continue</code>.</li>
+          <li>Otherwise print the number.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">limit = 20
+skip = 3
+for number in range(1, limit + 1):
+    if number % skip == 0:
+        continue
+    print(number)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>1
+2
+4
+5
+7
+8
+10
+11
+13
+14
+16
+17
+19
+20</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: limit = 10, skip = 5</h4>
+        <pre>1
+2
+3
+4
+6
+7
+8
+9</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#059669; --to:#2563eb"><span>Q5</span><span class="line"></span><span>Q6</span></div>
+    <article class="q" id="q6" style="--q:#2563eb">
+      <h3><span>Q6</span>Right-Angled Star Pattern</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>rows</code> and print a right-angled star pattern of that many rows using nested loops.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>The outer loop chooses the row. The inner loop prints that many stars on the same line. A plain <code>print()</code> after the inner loop moves to the next row.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>rows = 5</code>.</li>
+          <li>For each row from 1 through <code>rows</code>, print that many <code>*</code> characters with <code>end=""</code>.</li>
+          <li>After the inner loop, call <code>print()</code> so the next row starts on a new line.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">rows = 5
+for row in range(1, rows + 1):
+    for star in range(row):
+        print(&quot;*&quot;, end=&quot;&quot;)
+    print()</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>*
+**
+***
+****
+*****</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: rows = 3</h4>
+        <pre>*
+**
+***</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#2563eb; --to:#ea580c"><span>Q6</span><span class="line"></span><span>Q7</span></div>
+    <article class="q" id="q7" style="--q:#ea580c">
+      <h3><span>Q7</span>Multiplication Tables (1 to 3)</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Use nested loops to print the multiplication tables from <code>first</code> through <code>last</code>. Each table runs from 1 to <code>upto</code>.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>The outer loop picks the table. The inner loop multiplies that number by 1 through <code>upto</code>. A blank line between tables keeps them separate.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>first = 1</code>, <code>last = 3</code>, and <code>upto = 10</code>.</li>
+          <li>For each table number, print <code>Table of</code> and that number.</li>
+          <li>Inside that loop, print <code>number x multiplier = product</code> for multipliers 1 through <code>upto</code>.</li>
+          <li>Print a blank line after every table except the last one.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">first = 1
+last = 3
+upto = 10
+for number in range(first, last + 1):
+    print(&quot;Table of&quot;, number)
+    for multiplier in range(1, upto + 1):
+        print(number, &quot;x&quot;, multiplier, &quot;=&quot;, number * multiplier)
+    if number != last:
+        print()</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Table of 1
+1 x 1 = 1
+1 x 2 = 2
+1 x 3 = 3
+1 x 4 = 4
+1 x 5 = 5
+1 x 6 = 6
+1 x 7 = 7
+1 x 8 = 8
+1 x 9 = 9
+1 x 10 = 10
+
+Table of 2
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+2 x 4 = 8
+2 x 5 = 10
+2 x 6 = 12
+2 x 7 = 14
+2 x 8 = 16
+2 x 9 = 18
+2 x 10 = 20
+
+Table of 3
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+3 x 4 = 12
+3 x 5 = 15
+3 x 6 = 18
+3 x 7 = 21
+3 x 8 = 24
+3 x 9 = 27
+3 x 10 = 30</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: first = 2, last = 2, upto = 3</h4>
+        <pre>Table of 2
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#ea580c; --to:#4f46e5"><span>Q7</span><span class="line"></span><span>Q8</span></div>
+    <article class="q" id="q8" style="--q:#4f46e5">
+      <h3><span>Q8</span>Guess the Secret Number</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>secret</code> and the guesses in the order they are tried. Do not use <code>input()</code>. A negative guess prints the warning and <code>continue</code> skips the rest of that pass. A matching guess prints the congratulations line and <code>break</code> stops the loop. Any other guess prints the wrong-guess line.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p><code>continue</code> must come before the correct-guess check, so a negative number is not also called a wrong guess. <code>break</code> stops the loop as soon as the secret is found, so later guesses are not visited.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>secret = 7</code> and <code>guesses = [3, -1, 5, 7]</code>.</li>
+          <li>For each guess, if it is negative, print the warning and <code>continue</code>.</li>
+          <li>If the guess equals <code>secret</code>, print the congratulations line and <code>break</code>.</li>
+          <li>Otherwise print <code>Wrong guess. Try again.</code></li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">secret = 7
+guesses = [3, -1, 5, 7]
+for guess in guesses:
+    if guess &lt; 0:
+        print(&quot;Negative numbers are not allowed. Try again.&quot;)
+        continue
+    if guess == secret:
+        print(&quot;Congratulations! You guessed it correctly.&quot;)
+        break
+    print(&quot;Wrong guess. Try again.&quot;)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Wrong guess. Try again.
+Negative numbers are not allowed. Try again.
+Wrong guess. Try again.
+Congratulations! You guessed it correctly.</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: guesses = [8, -4, 7]</h4>
+        <pre>Wrong guess. Try again.
+Negative numbers are not allowed. Try again.
+Congratulations! You guessed it correctly.</pre>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">Session 04 solution. Open this file in any browser. No internet connection is required.</div>
+  </footer>
+
+  <script>
+    const keywords = ["and", "elif", "else", "for", "if", "in", "not", "or", "while", "True", "False"];
+    const functions = ["print", "int", "float", "str", "type", "abs", "len", "range", "lower"];
+    document.querySelectorAll("code.python").forEach((block) => {
+      let text = block.textContent
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      const comments = [];
+      text = text.replace(/(#.*)$/gm, (match) => {
+        comments.push(match);
+        return "@@C" + (comments.length - 1) + "@@";
+      });
+      const strings = [];
+      text = text.replace(/(&quot;.*?&quot;|"[^"]*"|'[^']*')/g, (match) => {
+        strings.push(match);
+        return "@@S" + (strings.length - 1) + "@@";
+      });
+      text = text.replace(/\b(\d+)\b/g, '<span class="num">$1</span>');
+      keywords.forEach((word) => {
+        text = text.replace(new RegExp("\\b(" + word + ")\\b", "g"), '<span class="kw">$1</span>');
+      });
+      functions.forEach((word) => {
+        text = text.replace(new RegExp("\\b(" + word + ")\\b", "g"), '<span class="fn">$1</span>');
+      });
+      text = text.replace(/@@S(\d+)@@/g, (_, i) => '<span class="str">' + strings[Number(i)] + "</span>");
+      text = text.replace(/@@C(\d+)@@/g, (_, i) => '<span class="cmt">' + comments[Number(i)] + "</span>");
+      block.innerHTML = text;
+    });
+  </script>
+
+</body>
+</html>

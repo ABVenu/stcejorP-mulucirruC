@@ -1,0 +1,283 @@
+questionType,contentType,contentBody,intAnswer,prepTime(in_seconds),floatAnswer.max,floatAnswer.min,fitbAnswer,mcscAnswer,subjectiveAnswer,option.1,option.2,option.3,option.4,mcmcAnswer,tagRelationships,difficultyLevel,answerExplanationType,answerExplanation
+mcsc,markdown,"A canteen token is stored as `token = ""T14""`. What does the code below display?
+
+```python
+print(token[0])
+print(token[-1])
+```",,,,,,2,,`1` and then `T`,`T` and then `4`,`T` and then `1`,`4` and then `T`,,6ad1eb7109e02d5c072f2f1b,0,markdown,"Index `0` is the first character, `T`. Index `-1` counts from the right and is the last character, `4`.
+
+**Why other options are wrong:**
+- Option 1: The first index is not `1`; that is the second character.
+- Option 3: `-1` is the last seat, which is `4`, not `1`.
+- Option 4: The order of the two prints is first character, then last character."
+mcsc,markdown,"A roll-style code is stored as `roll = ""CS24018""`. Which statement is true?",,,,,,1,,`roll[0:2]` is `CS` and `len(roll)` is `7`,`roll[0:2]` is `CS24` and `len(roll)` is `7`,`roll[0:2]` is `CS` and `len(roll)` is `6`,`roll[0:2]` is `24018` and `len(roll)` is `7`,,6ad1eb7109e02d5c072f2f1b,0,markdown,"The slice `0:2` takes indexes `0` and `1` only, so the result is `CS`. The string has seven characters, so `len(roll)` is `7`.
+
+**Why other options are wrong:**
+- Option 2: Stop index `2` is not included, so the slice stops before `2`.
+- Option 3: Seven characters sit in indexes `0` through `6`.
+- Option 4: `24018` is what you get from `roll[2:]`, not from `roll[0:2]`."
+mcsc,markdown,"A name is stored as `name = ""himanshu""`. The code runs:
+
+```python
+shout = name.upper()
+print(name)
+print(shout)
+```
+
+What does the screen show?",,,,,,2,,Both lines show `HIMANSHU`,The first line shows `himanshu` and the second shows `HIMANSHU`,The first line shows `HIMANSHU` and the second shows `himanshu`,"`upper` edits `name` in place, so both lines show `HIMANSHU`",,6ad1eb7109e02d5c072f2f1b,0,markdown,"`upper` returns a new string. The variable `name` still points at the original lowercase text, so the first print is unchanged and the second print is `HIMANSHU`.
+
+**Why other options are wrong:**
+- Option 1: Only `shout` holds the uppercase result; `name` is not replaced automatically.
+- Option 3: The prints follow the order `name` first, then `shout`.
+- Option 4: Strings are immutable; methods build new text instead of editing the old object."
+mcsc,markdown,"A canteen order starts as `order = [""tea"", ""samosa""]`. Then this runs:
+
+```python
+order.append(""water"")
+print(order[0])
+print(len(order))
+```
+
+What does the screen show?",,,,,,3,,`water` and then `2`,`samosa` and then `3`,`tea` and then `3`,`tea` and then `2`,,6ad1eb7109e02d5c072f2f1b,0,markdown,"`append` adds one item at the end. The first item is still at index `0`, so `order[0]` is `tea`. The list now has three items.
+
+**Why other options are wrong:**
+- Option 1: `append` does not replace index `0`, and the length grows to `3`.
+- Option 2: Index `0` is unchanged; only the length increases.
+- Option 4: After one `append`, the list has three items, not two."
+mcsc,markdown,"A greeting is stored as `name = ""Hi""`. The code runs:
+
+```python
+longer = name + "" there""
+print(longer)
+print(name)
+```
+
+What does the screen show?",,,,,,2,,Both lines show `Hi there`,The first line shows `Hi there` and the second shows `Hi`,The first line shows `Hi` and the second shows `Hi there`,"A `TypeError`, because two strings cannot be joined with `+`",,6ad1eb7109e02d5c072f2f1b,0.5,markdown,"`+` builds a new string in `longer`. The name `name` still refers to the original two-character string, so the second print stays `Hi`.
+
+**Why other options are wrong:**
+- Option 1: Only `longer` holds the combined text; `name` is unchanged.
+- Option 3: The prints follow `longer` first, then `name`.
+- Option 4: Concatenating strings with `+` is valid in Python."
+mcsc,markdown,"A list is `a = [1, 2, 3]`. The code runs:
+
+```python
+a.insert(1, 78)
+print(a)
+print(len(a))
+```
+
+What does the screen show?",,,,,,1,,"`[1, 78, 2, 3]` and then `4`","`[78, 1, 2, 3]` and then `4`","`[1, 2, 78, 3]` and then `4`","`[1, 2, 3, 78]` and then `4`",,6ad1eb7109e02d5c072f2f1b,0.5,markdown,"`insert(1, 78)` opens a gap at index `1` and places `78` there. The list becomes `[1, 78, 2, 3]` with length `4`.
+
+**Why other options are wrong:**
+- Option 2: Index `1` is the second position, not the front.
+- Option 3: `78` is not inserted at index `2`.
+- Option 4: That pattern matches `append`, not `insert(1, ...)`."
+mcmc,markdown,"Consider:
+
+```python
+item = ""himanshu""
+a = item.upper()
+b = item.capitalize()
+```
+
+Which statements are true?",,,,,,,,`a` is `HIMANSHU` and `item` is still `himanshu`,`b` is `Himanshu` and `item` is unchanged,`item.upper()` edits `item` in place so `item` becomes `HIMANSHU`,`len(item)` is `8`,"1, 2, 4",6ad1eb7109e02d5c072f2f1b,0.5,markdown,"`upper` and `capitalize` each return a new string. The original `item` is never modified. The word `himanshu` has eight characters.
+
+**Why other options are wrong:**
+- Option 3: String methods do not change the existing string; you store the result in a new name if you need it."
+mcmc,markdown,"`marks = [78, 86, 91, 67]`. The code runs:
+
+```python
+marks[1] = 85
+subset = marks[0:2]
+```
+
+Which statements are true?",,,,,,,,`marks[1]` is `85` and `len(marks)` is still `4`,"`subset` is `[78, 85]` and slicing does not remove items from `marks`","`subset` is `[78, 86]` because assignment does not affect slicing",`marks[1] = 85` raises `TypeError` because lists cannot be edited,"1, 2",6ad1eb7109e02d5c072f2f1b,0.5,markdown,"Lists are mutable, so index `1` can hold `85`. A slice copies a piece into `subset` without shortening `marks`.
+
+**Why other options are wrong:**
+- Option 3: After assignment, index `1` is `85`, so the slice `0:2` is `[78, 85]`.
+- Option 4: Item assignment on a list is allowed; that is different from assigning into a string index."
+mcmc,markdown,"```python
+a = [1, 2, 3]
+b = [5, 6, 7]
+a.append(9)
+a.insert(1, 78)
+a.extend(b)
+```
+
+Which statements are true?",,,,,,,,"After all three calls, `a` is `[1, 78, 2, 3, 9, 5, 6, 7]`","`78` sits at index `1` after `insert(1, 78)`",`extend(b)` adds the items from `b` at the end of `a`,`append(9)` always inserts `9` at index `0`,"1, 2, 3",6ad1eb7109e02d5c072f2f1b,1,markdown,"`append` adds at the end, `insert(1, 78)` places `78` at the second position, and `extend` appends each element of `b` in order.
+
+**Why other options are wrong:**
+- Option 4: `append` adds one item after the current last index, not at the front."
+mcmc,markdown,"```python
+name = ""Hi""
+order = [""TEA""]
+order.append(""SAMOSA"")
+```
+
+Which statements are true?",,,,,,,,`name[0]` is `H` and `name[-1]` is `i`,"`name[0] = ""h""` runs without error and changes the string to `hi`","After `append`, `order` is `[""TEA"", ""SAMOSA""]` and `len(order)` is `2`",`append` removes the previous first item from `order`,"1, 3",6ad1eb7109e02d5c072f2f1b,1,markdown,"String indexing works like list indexing. Strings are immutable, so item assignment on `name` would raise `TypeError`. `append` adds one item at the end and keeps earlier items.
+
+**Why other options are wrong:**
+- Option 2: Strings do not support item assignment; the session showed this with a `TypeError`.
+- Option 4: `append` grows the list; it does not delete `TEA`."
+subjective,markdown,"Work through all ten parts in one program. Do not write a function.
+
+**Question 1.** Set `name1`, `name2`, and `name3` to `""Meera""`, `""Arjun""`, and `""Kabir""`. Print three lines: `Hello <name>, Welcome` for each name. Use string concatenation with `+`.
+
+**Question 2.** Set `note` to `""Paid 250""`. Print the whole note, then `len(note)`, then `note[0]`.
+
+**Question 3.** Set `code` to `""EC24110""`. Print the first character, the last character (negative index), the slice `code[0:2]`, and `len(code)`.
+
+**Question 4.** Set `raw` to `""  samosa  ""`. Set `item` with `strip()`, then `label` with `upper()` on `item`. Print `label`, then print `raw` again.
+
+**Hint (Question 4):** Explore **Python string `strip`**. It trims start and end spaces and returns a new string; it does not edit `raw`.
+
+**Question 5.** Set `bill` to `""Rs 55 for idli""`. Build `updated` with `replace` so `Rs` becomes `INR`. Print `updated`, then print `bill`.
+
+**Hint (Question 5):** Explore **Python string `replace`** (`text.replace(old, new)`).
+
+**Question 6.** Set `marks_line` to `""78,86,91""`. Split on commas into `pieces`. Print `pieces`, `len(pieces)`, and `pieces[0]`.
+
+**Hint (Question 6):** Explore **Python string `split`**.
+
+**Question 7.** Start with `queue = [""Ana"", ""Ben""]`. Call `append(""Cara"")`, then `insert(1, ""Dev"")`, then set `gone = queue.pop(0)`, then `queue.remove(""Ben"")`. Print `gone`, the final `queue`, and `len(queue)`.
+
+**Hint (Question 7):** Explore **Python list `pop`** and **Python list `remove`**.
+
+**Question 8.** Set `order` to `[""TEA"", ""WATER"", ""SAMOSA""]` and build `slip` with `"" | "".join(order)`. Print `slip`. Set `marks` to `[70, 85, 90, 88]`, loop to sum into `total` starting at `0`, and print `total`.
+
+**Hint (Question 8):** Explore **Python `str.join`**.
+
+**Question 9.** Set `marks` to `[78, 86, 91, 67]`. Set `marks[1]` to `85`. Set `top_two` to `marks[0:2]`. Print `marks`, `top_two`, and `len(marks)`.
+
+**Question 10.** Set `menu` to `[""Idli"", ""Dosa"", ""Tea""]`. Use a `for` loop to print each item on its own line, then print `len(menu)`.
+
+### Sample Output
+
+```text
+Hello Meera, Welcome
+Hello Arjun, Welcome
+Hello Kabir, Welcome
+Paid 250
+8
+P
+E
+0
+EC
+7
+SAMOSA
+  samosa  
+INR 55 for idli
+Rs 55 for idli
+['78', '86', '91']
+3
+78
+Ana
+['Dev', 'Cara']
+2
+TEA | WATER | SAMOSA
+333
+[78, 85, 91, 67]
+[78, 85]
+4
+Idli
+Dosa
+Tea
+3
+```
+
+### Constraints
+
+- Use one `.py` file.
+- Do not call `input()`.
+- Do not use `def`.
+
+### Submission Instruction
+
+- Code all the points in VS Code or OneCompiler in a single `.py` file.
+- Run the code and verify it works.
+- Submit the code in the code editor or answer box in the LMS.",,,,,,,,,,,,,6ad1eb7109e02d5c072f2f1b,0.5,markdown,"Question 1 prints three welcome lines with `+`.
+
+Question 2 shows the note, length `8`, and first character `P`.
+
+Question 3 prints `E`, `0`, `EC`, and `7`.
+
+Question 4: `strip` then `upper` gives `SAMOSA`; `raw` still has spaces.
+
+Question 5: `updated` is `INR 55 for idli`; `bill` stays `Rs 55 for idli`.
+
+Question 6: split gives three string pieces; first piece is `78`.
+
+Question 7: after the four list steps, `gone` is `Ana`, queue is `['Dev', 'Cara']`, length `2`.
+
+Question 8: join builds the slip; the mark sum is `333`.
+
+Question 9: assignment and slice leave `marks` length `4` and `top_two` as `[78, 85]`.
+
+Question 10: three menu lines, then `3`.
+
+```python
+name1 = ""Meera""
+name2 = ""Arjun""
+name3 = ""Kabir""
+print(""Hello "" + name1 + "", Welcome"")
+print(""Hello "" + name2 + "", Welcome"")
+print(""Hello "" + name3 + "", Welcome"")
+
+note = ""Paid 250""
+print(note)
+print(len(note))
+print(note[0])
+
+code = ""EC24110""
+print(code[0])
+print(code[-1])
+print(code[0:2])
+print(len(code))
+
+raw = ""  samosa  ""
+item = raw.strip()
+label = item.upper()
+print(label)
+print(raw)
+
+bill = ""Rs 55 for idli""
+updated = bill.replace(""Rs"", ""INR"")
+print(updated)
+print(bill)
+
+marks_line = ""78,86,91""
+pieces = marks_line.split("","")
+print(pieces)
+print(len(pieces))
+print(pieces[0])
+
+queue = [""Ana"", ""Ben""]
+queue.append(""Cara"")
+queue.insert(1, ""Dev"")
+gone = queue.pop(0)
+queue.remove(""Ben"")
+print(gone)
+print(queue)
+print(len(queue))
+
+order = [""TEA"", ""WATER"", ""SAMOSA""]
+slip = "" | "".join(order)
+print(slip)
+marks = [70, 85, 90, 88]
+total = 0
+for m in marks:
+    total = total + m
+print(total)
+
+marks = [78, 86, 91, 67]
+marks[1] = 85
+top_two = marks[0:2]
+print(marks)
+print(top_two)
+print(len(marks))
+
+menu = [""Idli"", ""Dosa"", ""Tea""]
+for item in menu:
+    print(item)
+print(len(menu))
+```"

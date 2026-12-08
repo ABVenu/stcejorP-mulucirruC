@@ -1,0 +1,308 @@
+questionType,contentType,contentBody,intAnswer,prepTime(in_seconds),floatAnswer.max,floatAnswer.min,fitbAnswer,mcscAnswer,subjectiveAnswer,option.1,option.2,option.3,option.4,mcmcAnswer,tagRelationships,difficultyLevel,answerExplanationType,answerExplanation
+mcsc,markdown,"An exam slip is stored as `slip = (78, ""Pass"")`. What does the code below display?
+
+```python
+print(slip[0])
+print(len(slip))
+```",,,,,,2,,`Pass` and then `2`,`78` and then `2`,`78` and then `1`,`78` and then `Pass`,,6ad1ecae75aef4a48ebcbc89,0,markdown,"Index `0` is the first item, `78`. The tuple has two items, so `len(slip)` is `2`.
+
+**Why other options are wrong:**
+- Option 1: `""Pass""` sits at index `1`, not index `0`.
+- Option 3: A one-item tuple needs a trailing comma, such as `(78,)`.
+- Option 4: The second print is `len(slip)`, which is a number, not the string `""Pass""`."
+mcsc,markdown,"Consider:
+
+```python
+only_marks = (78,)
+plain = (78)
+print(len(only_marks))
+print(type(plain))
+```
+
+What does the screen show?",,,,,,3,,`1` and then `<class 'tuple'>`,`78` and then `<class 'int'>`,`1` and then `<class 'int'>`,`2` and then `<class 'tuple'>`,,6ad1ecae75aef4a48ebcbc89,0,markdown,"The comma in `(78,)` builds a one-item tuple, so its length is `1`. Parentheses around `78` without a comma are just grouping, so `plain` is an integer.
+
+**Why other options are wrong:**
+- Option 1: `plain` is not a tuple.
+- Option 2: `len(only_marks)` counts items; it does not print the value `78`.
+- Option 4: The one-item tuple has length `1`, not `2`."
+mcsc,markdown,"Roll codes are stored as:
+
+```python
+rolls = {""CS01"", ""EC02"", ""CS01""}
+print(len(rolls))
+```
+
+What does the screen show?",,,,,,2,,`3`,`2`,`1`,`0`,,6ad1ecae75aef4a48ebcbc89,0,markdown,"A set keeps each value once. `""CS01""` is stored a single time together with `""EC02""`, so the length is `2`.
+
+**Why other options are wrong:**
+- Option 1: The duplicate `""CS01""` does not count twice.
+- Option 3: Two distinct codes remain after duplicates drop.
+- Option 4: The set is not empty."
+mcsc,markdown,"Sports gear is stored as:
+
+```python
+gear = {""ball"": ""football"", ""cricket"": ""bat""}
+print(gear[""ball""])
+```
+
+What does the screen show?",,,,,,2,,`bat`,`football`,`cricket`,A `KeyError`,,6ad1ecae75aef4a48ebcbc89,0,markdown,"The key `""ball""` maps to the value `""football""`.
+
+**Why other options are wrong:**
+- Option 1: `""bat""` is the value for the key `""cricket""`.
+- Option 3: `""cricket""` is a key, not the value printed.
+- Option 4: `""ball""` is present in the dictionary."
+mcsc,markdown,"A list holds repeated values:
+
+```python
+nums = [1, 2, 1, 1, 3, 3]
+unique = list(set(nums))
+print(len(unique))
+```
+
+What does the screen show?",,,,,,2,,`6`,`3`,`2`,`1`,,6ad1ecae75aef4a48ebcbc89,0.5,markdown,"`set(nums)` keeps `1`, `2`, and `3` once each. Wrapping back in `list` still has three distinct values, so the length is `3`.
+
+**Why other options are wrong:**
+- Option 1: Six is the length of the original list, not the unique list.
+- Option 3: Three unique numbers remain, not two.
+- Option 4: More than one value survives deduplication."
+mcsc,markdown,"A fruit set is built and edited:
+
+```python
+t = {""apple"", ""cherry"", ""banana""}
+t.remove(""apple"")
+t.discard(""mango"")
+```
+
+Which statement is true about the final state of `t`?",,,,,,2,,"`""apple""` is still in `t` because `discard` was called after `remove`","`""mango""` was never in `t`, and `discard` did not raise an error","`remove(""mango"")` would have behaved the same as `discard(""mango"")` here",`t` is empty after both lines run,,6ad1ecae75aef4a48ebcbc89,0.5,markdown,"`remove` deletes `""apple""`. `discard(""mango"")` is safe when `""mango""` is missing; it does nothing and does not raise an error.
+
+**Why other options are wrong:**
+- Option 1: `remove(""apple"")` already deleted `""apple""`.
+- Option 3: `remove` on a missing value raises `KeyError`; `discard` does not.
+- Option 4: `""cherry""` and `""banana""` remain."
+mcmc,markdown,"Duty lists are stored as:
+
+```python
+canteen = {""Meera"", ""Riya"", ""Arjun""}
+library = {""Meera"", ""Kiran""}
+both = canteen & library
+only_canteen = canteen - library
+```
+
+Which statements are true?",,,,,,,,"`len(both)` is `1` and `""Meera""` is in `both`","`""Arjun""` is in `only_canteen`","`""Kiran""` is in `only_canteen`",`len(canteen | library)` is `4`,"1, 2, 4",6ad1ecae75aef4a48ebcbc89,0.5,markdown,"The intersection is `{""Meera""}`. Difference keeps canteen names not in library, so `Riya` and `Arjun` stay. Union collects four distinct names.
+
+**Why other options are wrong:**
+- Option 3: `""Kiran""` is library-only, not in the canteen-minus-library set."
+mcmc,markdown,"```python
+fixed = (10, 20, 30)
+editable = list(fixed)
+editable[1] = 25
+```
+
+Which statements are true?",,,,,,,,"`fixed` is still `(10, 20, 30)` after the edit on `editable`","`editable` becomes `[10, 25, 30]`",`fixed[1] = 25` would run without error,`list(fixed)` copies values into a new mutable list,"1, 2, 4",6ad1ecae75aef4a48ebcbc89,0.5,markdown,"Tuples do not change in place. `list(fixed)` builds a separate list that can be edited at index `1`.
+
+**Why other options are wrong:**
+- Option 3: Item assignment on a tuple raises `TypeError`."
+mcmc,markdown,"```python
+seen = set()
+seen.add(""UPI-14"")
+seen.add(""UPI-15"")
+seen.add(""UPI-14"")
+print(len(seen))
+print(""UPI-14"" in seen)
+seen.remove(""UPI-15"")
+print(len(seen))
+print(""UPI-15"" in seen)
+```
+
+Which statements are true?",,,,,,,,The first `len(seen)` print is `2`,The first membership print is `True`,"After `remove(""UPI-15"")`, `len(seen)` is `1`","After `remove(""UPI-15"")`, `""UPI-15"" in seen` is `True`","1, 2, 3",6ad1ecae75aef4a48ebcbc89,1,markdown,"Duplicate `""UPI-14""` stores once with `""UPI-15""`, so length `2`. After removing `""UPI-15""`, only `""UPI-14""` remains.
+
+**Why other options are wrong:**
+- Option 4: `""UPI-15""` was removed, so membership is false."
+mcmc,markdown,"```python
+upi = {""payer"": ""Ananya"", ""amount"": 250}
+print(upi.get(""note""))
+print(upi.get(""note"", ""No note""))
+print(upi.get(""amount"", 0))
+
+scores = {""Maths"": 78, ""Science"": 86}
+extra = {""Science"": 90, ""English"": 91}
+scores.update(extra)
+```
+
+Which statements are true?",,,,,,,,"The first `get(""note"")` print is `None`","The second `get(""note"", ""No note"")` print is `No note`","After `update`, `scores[""Science""]` is `90`","After `update`, `scores[""Maths""]` is removed","1, 2, 3",6ad1ecae75aef4a48ebcbc89,1,markdown,"Missing keys return `None` or the supplied default. `update` overwrites `Science` to `90` and adds `English`; `Maths` stays `78`.
+
+**Why other options are wrong:**
+- Option 4: `update` does not delete keys that are absent from `extra`."
+subjective,markdown,"Complete **Question 1** through **Question 10** in order. Do not write a function.
+
+**Question 1.** Set `slip = (78, ""Pass"")`. Print `slip[0]`, `slip[1]`, and `len(slip)` on separate lines.
+
+**Question 2.** Set `only_marks = (78,)` and `plain = (78)`. Print `len(only_marks)`, then print `plain`.
+
+**Question 3.** Set `token_and_bill = (3, 40)`. Unpack into `count` and `price`. Print `count`, `price`, and `count * price`.
+
+**Question 4.** Set `nums = [1, 2, 1, 1, 3, 3, 3]`. Build `unique_nums = list(set(nums))`. Print `unique_nums` and `len(unique_nums)` (length must be `3`; order may vary).
+
+**Question 5.** Set `s = {2, 3, 5, 6, 7, 67}`. Print `67 in s`, `68 in s`, call `s.add(99)`, then print `99 in s`.
+
+**Question 6.** Start `fruits = {""apple"", ""cherry"", ""banana""}`. `remove(""apple"")`, `discard(""banana"")`, `discard(""banana"")` again. Print `fruits` and `len(fruits)`.
+
+**Hint (Question 6):** Explore **Python set `remove`** vs **set `discard`**.
+
+**Question 7.** Set `canteen = {""Meera"", ""Riya"", ""Arjun""}` and `library = {""Meera"", ""Kiran""}`. Compute `both = canteen & library` and `only_canteen = canteen - library`. Print `len(both)`, `""Meera"" in both`, and `sorted(only_canteen)`.
+
+**Question 8.** Set `gear` with keys `ball`, `cricket`, `badminton` mapping to `football`, `bat`, `shuttle`. Print `gear[""ball""]`, `gear[""cricket""]`, set `gear[""ball""]` to `basketball` and print it, then print `len(gear)`.
+
+**Question 9.** Set `data_of_employee` with `name` list `[""Ram"", ""Shyam"", ""Ghanshyam""]` and `roll_number` list `[1, 2, 3]`. Print the full name list, `name[0]`, `name[1]`, and `len(data_of_employee)`.
+
+**Question 10.** Set `upi = {""payer"": ""Ananya"", ""amount"": 250}`. Print four `get` lines as in the assignment brief. Set `scores` and `extra`, call `update`, print three subject marks, loop `scores.items()` to sum into `total`, print `total` and `len(scores)`.
+
+**Hint (Question 10):** Explore **Python dict `update`** and looping on `scores.items()`.
+
+### Sample Output
+
+```text
+78
+Pass
+2
+1
+78
+3
+40
+120
+[1, 2, 3]
+3
+True
+False
+True
+{'cherry'}
+1
+1
+True
+['Arjun', 'Riya']
+football
+bat
+basketball
+3
+['Ram', 'Shyam', 'Ghanshyam']
+Ram
+Shyam
+2
+Ananya
+None
+No note
+250
+90
+91
+78
+259
+3
+```
+
+Set display order for Question 6 may vary. `unique_nums` order in Question 4 may vary.
+
+### Submission Instruction
+
+- Solve each question in <a href=""https://onecompiler.com/python"" target=""_blank"">OneCompiler</a> or <a href=""https://colab.research.google.com/"" target=""_blank"">Google Colab</a>.
+- After each question runs correctly, paste its code in the answer box, then add a comment line `#---------` before the next question’s code.
+- Do not use `def`. Do not call `input()`.",,,,,,,,,,,,,6ad1ecae75aef4a48ebcbc89,0.5,markdown,"Question 1 prints tuple index values and length `2`.
+
+Question 2 shows one-item tuple length `1` and `plain` as `78`.
+
+Question 3 unpacks to `3` and `40`; product `120`.
+
+Question 4 dedupes to three values.
+
+Question 5 membership and `add(99)`.
+
+Question 6 leaves only `cherry`.
+
+Question 7 intersection size `1`, Meera in both, sorted difference `['Arjun', 'Riya']`.
+
+Question 8 dict lookup and overwrite; three keys.
+
+Question 9 nested list under `name`; two top-level keys.
+
+Question 10 `get` lines, `update`, total `259`, three keys.
+
+```python
+slip = (78, ""Pass"")
+print(slip[0])
+print(slip[1])
+print(len(slip))
+
+only_marks = (78,)
+plain = (78)
+print(len(only_marks))
+print(plain)
+
+token_and_bill = (3, 40)
+count, price = token_and_bill
+print(count)
+print(price)
+print(count * price)
+
+nums = [1, 2, 1, 1, 3, 3, 3]
+unique_nums = list(set(nums))
+print(unique_nums)
+print(len(unique_nums))
+
+s = {2, 3, 5, 6, 7, 67}
+print(67 in s)
+print(68 in s)
+s.add(99)
+print(99 in s)
+
+fruits = {""apple"", ""cherry"", ""banana""}
+fruits.remove(""apple"")
+fruits.discard(""banana"")
+fruits.discard(""banana"")
+print(fruits)
+print(len(fruits))
+
+canteen = {""Meera"", ""Riya"", ""Arjun""}
+library = {""Meera"", ""Kiran""}
+both = canteen & library
+only_canteen = canteen - library
+print(len(both))
+print(""Meera"" in both)
+print(sorted(only_canteen))
+
+gear = {
+    ""ball"": ""football"",
+    ""cricket"": ""bat"",
+    ""badminton"": ""shuttle"",
+}
+print(gear[""ball""])
+print(gear[""cricket""])
+gear[""ball""] = ""basketball""
+print(gear[""ball""])
+print(len(gear))
+
+data_of_employee = {
+    ""name"": [""Ram"", ""Shyam"", ""Ghanshyam""],
+    ""roll_number"": [1, 2, 3],
+}
+print(data_of_employee[""name""])
+print(data_of_employee[""name""][0])
+print(data_of_employee[""name""][1])
+print(len(data_of_employee))
+
+upi = {""payer"": ""Ananya"", ""amount"": 250}
+print(upi.get(""payer""))
+print(upi.get(""note""))
+print(upi.get(""note"", ""No note""))
+print(upi.get(""amount"", 0))
+
+scores = {""Maths"": 78, ""Science"": 86}
+extra = {""Science"": 90, ""English"": 91}
+scores.update(extra)
+print(scores[""Science""])
+print(scores[""English""])
+print(scores[""Maths""])
+total = 0
+for subject, score in scores.items():
+    total = total + score
+print(total)
+print(len(scores))
+```"

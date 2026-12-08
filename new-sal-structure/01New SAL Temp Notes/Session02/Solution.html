@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solution: Python Building Blocks – Operators &amp; Conditional Statements</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --paper: #f4f7fb;
+      --card: #ffffff;
+      --problem: #b45309;
+      --problem-bg: #fff7ed;
+      --idea: #0f766e;
+      --idea-bg: #f0fdfa;
+      --steps: #4338ca;
+      --steps-bg: #eef2ff;
+      --sample: #166534;
+      --sample-bg: #052e16;
+      --second: #1d4ed8;
+      --second-bg: #0b1f44;
+      --note: #7c3aed;
+      --note-bg: #f5f3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 400px at 10% -10%, #dbeafe 0%, transparent 55%),
+        radial-gradient(900px 360px at 100% 0%, #fce7f3 0%, transparent 50%),
+        var(--paper);
+      font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+      line-height: 1.55;
+    }
+    header { padding: 36px 20px 28px; background: linear-gradient(120deg, #0f172a 0%, #1e3a5f 55%, #0f766e 100%); color: #f8fafc; }
+    header .wrap, main, footer .wrap { max-width: 920px; margin: 0 auto; }
+    main { padding: 28px 20px 64px; }
+    header h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }
+    header p { margin: 0; max-width: 720px; color: #dbe7f5; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); font-size: 0.82rem; }
+    .chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    nav.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+    nav.jump a { text-decoration: none; color: #0f172a; background: #fff; border: 2px solid var(--q, #94a3b8); border-radius: 999px; padding: 4px 10px; font-size: 0.82rem; font-weight: 700; }
+    .part { margin: 8px 0 18px; padding: 16px 18px; border-radius: 14px; color: #fff; }
+    .part.a { background: linear-gradient(90deg, #9a3412, #ea580c); }
+    .part.b { background: linear-gradient(90deg, #1e3a8a, #2563eb); }
+    .part h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .part p { margin: 0; }
+    article.q { background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); border-top: 8px solid var(--q); }
+    article.q h3 { margin: 0; padding: 16px 20px 8px; font-size: 1.35rem; }
+    article.q h3 span { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 8px; background: var(--q); color: #fff; font-size: 0.85rem; vertical-align: 2px; }
+    .block { margin: 12px 18px; padding: 12px 14px; border-radius: 12px; }
+    .block h4 { margin: 0 0 6px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .block p:last-child, .block ol:last-child, .block ul:last-child { margin-bottom: 0; }
+    .problem { background: var(--problem-bg); border-left: 5px solid var(--problem); }
+    .problem h4 { color: var(--problem); }
+    .idea { background: var(--idea-bg); border-left: 5px solid var(--idea); }
+    .idea h4 { color: var(--idea); }
+    .steps { background: var(--steps-bg); border-left: 5px solid var(--steps); }
+    .steps h4 { color: var(--steps); }
+    .note { background: var(--note-bg); border-left: 5px solid var(--note); }
+    .note h4 { color: var(--note); }
+    .code-wrap, .run { margin: 12px 18px 16px; border-radius: 12px; overflow: hidden; }
+    .code-wrap h4, .run h4 { margin: 0; padding: 8px 14px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #e2e8f0; }
+    .code-wrap { background: #0f172a; }
+    .code-wrap h4 { background: #1e293b; color: #f8fafc; }
+    .sample h4 { background: #14532d; }
+    .sample { background: var(--sample-bg); }
+    .second h4 { background: #1e3a8a; }
+    .second { background: var(--second-bg); }
+    pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; color: #e2e8f0; font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace; font-size: 0.92rem; line-height: 1.5; }
+    code .kw { color: #c4b5fd; }
+    code .fn { color: #7dd3fc; }
+    code .str { color: #86efac; }
+    code .num { color: #fdba74; }
+    code .cmt { color: #94a3b8; }
+    .break { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin: 22px 4px; color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
+    .break .line { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--from), var(--to)); }
+    footer { padding: 0 20px 28px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Solution: Python Building Blocks – Operators &amp; Conditional Statements</h1>
+      <div class="legend">
+        <span class="chip"><i style="background:#b45309"></i>Problem</span>
+        <span class="chip"><i style="background:#0f766e"></i>Idea</span>
+        <span class="chip"><i style="background:#4338ca"></i>Steps</span>
+        <span class="chip"><i style="background:#0f172a"></i>Code</span>
+        <span class="chip"><i style="background:#166534"></i>Sample run</span>
+        <span class="chip"><i style="background:#1d4ed8"></i>Another value</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <nav class="jump" aria-label="Questions">
+      <a style="--q:#0d9488" href="#q1">Q1</a>
+      <a style="--q:#d97706" href="#q2">Q2</a>
+      <a style="--q:#7c3aed" href="#q3">Q3</a>
+      <a style="--q:#e11d48" href="#q4">Q4</a>
+      <a style="--q:#059669" href="#q5">Q5</a>
+      <a style="--q:#2563eb" href="#q6">Q6</a>
+      <a style="--q:#ea580c" href="#q7">Q7</a>
+      <a style="--q:#4f46e5" href="#q8">Q8</a>
+    </nav>
+    <section class="part a">
+      <h2>Part A: Operators</h2>
+      <p>These questions use arithmetic operators and the order in which Python evaluates them.</p>
+    </section>
+    <article class="q" id="q1" style="--q:#0d9488">
+      <h3><span>Q1</span>Mathematical Operators</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>length = 10</code> and <code>width = 5</code>. Print the area and the perimeter of a rectangle.</p><p>Area = length × width. Perimeter = 2 × (length + width).</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p><code>*</code> multiplies and <code>+</code> adds. Parentheses make the addition happen before the multiplication by 2.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>length</code> and <code>width</code>.</li>
+          <li>Store <code>length * width</code> in <code>area</code>.</li>
+          <li>Store <code>2 * (length + width)</code> in <code>perimeter</code>.</li>
+          <li>Print both results.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">length = 10
+width = 5
+area = length * width
+perimeter = 2 * (length + width)
+print(&quot;Area =&quot;, area)
+print(&quot;Perimeter =&quot;, perimeter)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Area = 50
+Perimeter = 30</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: length = 7, width = 3</h4>
+        <pre>Area = 21
+Perimeter = 20</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#0d9488; --to:#d97706"><span>Q1</span><span class="line"></span><span>Q2</span></div>
+    <article class="q" id="q2" style="--q:#d97706">
+      <h3><span>Q2</span>Arithmetic Operations</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>a = 12</code> and <code>b = 5</code>. Print addition, subtraction, multiplication, float division, integer division, modulus, and the exponent <code>a ** b</code>.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p><code>/</code> keeps the decimal. <code>//</code> drops the fractional part. <code>%</code> is the remainder. <code>**</code> raises the first number to the power of the second.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>a = 12</code> and <code>b = 5</code>.</li>
+          <li>Print <code>a + b</code>, <code>a - b</code>, and <code>a * b</code>.</li>
+          <li>Print <code>a / b</code> and <code>a // b</code>.</li>
+          <li>Print <code>a % b</code> and <code>a ** b</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">a = 12
+b = 5
+print(&quot;Addition:&quot;, a + b)
+print(&quot;Subtraction:&quot;, a - b)
+print(&quot;Multiplication:&quot;, a * b)
+print(&quot;Division (float):&quot;, a / b)
+print(&quot;Division (integer):&quot;, a // b)
+print(&quot;Modulus:&quot;, a % b)
+print(&quot;Exponent (a^b):&quot;, a ** b)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Addition: 17
+Subtraction: 7
+Multiplication: 60
+Division (float): 2.4
+Division (integer): 2
+Modulus: 2
+Exponent (a^b): 248832</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: a = 10, b = 4</h4>
+        <pre>Addition: 14
+Subtraction: 6
+Multiplication: 40
+Division (float): 2.5
+Division (integer): 2
+Modulus: 2
+Exponent (a^b): 10000</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#d97706; --to:#7c3aed"><span>Q2</span><span class="line"></span><span>Q3</span></div>
+    <article class="q" id="q3" style="--q:#7c3aed">
+      <h3><span>Q3</span>Operator Precedence</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Evaluate <code>10 + 3 * 2 ** 2</code> and print the result. Add a comment that explains the order.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>Python does <code>**</code> first, then <code>*</code>, then <code>+</code>. So the expression is <code>10 + 3 * 4</code>, then <code>10 + 12</code>.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Write the expression <code>10 + 3 * 2 ** 2</code>.</li>
+          <li>Add a comment that names the order: exponent, then multiplication, then addition.</li>
+          <li>Print <code>Result:</code> and the value.</li>
+          <li>Print the same explanation on the next line so it matches the sample.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">result = 10 + 3 * 2 ** 2  # Exponent first, then multiplication, then addition.
+print(&quot;Result:&quot;, result)
+print(&quot;Explanation: Exponent has the highest precedence, then multiplication, then addition.&quot;)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Result: 22
+Explanation: Exponent has the highest precedence, then multiplication, then addition.</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#7c3aed; --to:#e11d48"><span>Q3</span><span class="line"></span><span>Q4</span></div>
+    <section class="part b">
+      <h2>Part B: Conditional Statements</h2>
+      <p>These questions choose one path with <code>if</code>, <code>elif</code>, and <code>else</code>.</p>
+    </section>
+    <article class="q" id="q4" style="--q:#e11d48">
+      <h3><span>Q4</span>Even or Odd</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>number = 7</code> and print whether it is even or odd.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>A number is even when the remainder after dividing by 2 is <code>0</code>. <code>%</code> gives that remainder.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>number = 7</code>.</li>
+          <li>If <code>number % 2 == 0</code>, print <code>Even</code>.</li>
+          <li>Otherwise print <code>Odd</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">number = 7
+if number % 2 == 0:
+    print(&quot;Even&quot;)
+else:
+    print(&quot;Odd&quot;)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Odd</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: number = 8</h4>
+        <pre>Even</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#e11d48; --to:#059669"><span>Q4</span><span class="line"></span><span>Q5</span></div>
+    <article class="q" id="q5" style="--q:#059669">
+      <h3><span>Q5</span>Maximum of Three Numbers</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>a = 12</code>, <code>b = 45</code>, and <code>c = 27</code>. Print the largest one.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>Start by assuming <code>a</code> is the largest. Replace that choice when <code>b</code> or <code>c</code> is greater.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>a</code>, <code>b</code>, and <code>c</code>.</li>
+          <li>Set <code>largest = a</code>.</li>
+          <li>If <code>b</code> is greater, store <code>b</code>. If <code>c</code> is greater, store <code>c</code>.</li>
+          <li>Print <code>Largest number is</code> followed by <code>largest</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">a = 12
+b = 45
+c = 27
+largest = a
+if b &gt; largest:
+    largest = b
+if c &gt; largest:
+    largest = c
+print(&quot;Largest number is&quot;, largest)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Largest number is 45</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: a = 50, b = 20, c = 20</h4>
+        <pre>Largest number is 50</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#059669; --to:#2563eb"><span>Q5</span><span class="line"></span><span>Q6</span></div>
+    <article class="q" id="q6" style="--q:#2563eb">
+      <h3><span>Q6</span>Grading System</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>marks = 82</code> and print the grade. 90 and above is Grade A, 75 and above is Grade B, 50 and above is Grade C, and below 50 is Grade F.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>Check the highest band first. Once a condition is true, the later bands are skipped, so 82 matches Grade B and does not fall through to Grade C.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>marks = 82</code>.</li>
+          <li>If marks are at least 90, print <code>Grade A</code>.</li>
+          <li>Else if marks are at least 75, print <code>Grade B</code>.</li>
+          <li>Else if marks are at least 50, print <code>Grade C</code>.</li>
+          <li>Else print <code>Grade F</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">marks = 82
+if marks &gt;= 90:
+    print(&quot;Grade A&quot;)
+elif marks &gt;= 75:
+    print(&quot;Grade B&quot;)
+elif marks &gt;= 50:
+    print(&quot;Grade C&quot;)
+else:
+    print(&quot;Grade F&quot;)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Grade B</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: marks = 45</h4>
+        <pre>Grade F</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#2563eb; --to:#ea580c"><span>Q6</span><span class="line"></span><span>Q7</span></div>
+    <article class="q" id="q7" style="--q:#ea580c">
+      <h3><span>Q7</span>Leap Year Checker</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>year = 2020</code> and print whether it is a leap year. A leap year is divisible by 4, but not by 100 unless it is also divisible by 400.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>Use <code>%</code> for each divisibility check. Join the century rule with <code>and</code> and <code>or</code>: divisible by 400, or divisible by 4 and not by 100.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>year = 2020</code>.</li>
+          <li>If the year is divisible by 400, or it is divisible by 4 and not by 100, print <code>Leap Year</code>.</li>
+          <li>Otherwise print <code>Not a Leap Year</code>.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">year = 2020
+if year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):
+    print(&quot;Leap Year&quot;)
+else:
+    print(&quot;Not a Leap Year&quot;)</code></pre>
+      </div>
+      <div class="block note"><h4>Note</h4><p><code>1900</code> is divisible by 100 and not by 400, so it is not a leap year. <code>2000</code> is divisible by 400, so it is a leap year.</p></div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Leap Year</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: year = 1900, then year = 2000</h4>
+        <pre>Not a Leap Year
+Leap Year</pre>
+      </div>
+    </article>
+    <div class="break" style="--from:#ea580c; --to:#4f46e5"><span>Q7</span><span class="line"></span><span>Q8</span></div>
+    <article class="q" id="q8" style="--q:#4f46e5">
+      <h3><span>Q8</span>Simple Calculator</h3>
+      <div class="block problem"><h4>Problem</h4>
+        <p>Declare <code>a = 8</code>, <code>b = 4</code>, and <code>operator = "*"</code>. Use conditional statements to apply that operator and print the result.</p>
+      </div>
+      <div class="block idea"><h4>Idea</h4>
+        <p>The operator is text. Compare it with <code>"+"</code>, <code>"-"</code>, <code>"*"</code>, and <code>"/"</code>, and run only the matching calculation.</p>
+      </div>
+      <div class="block steps"><h4>Steps</h4>
+        <ol>
+          <li>Declare <code>a</code>, <code>b</code>, and <code>operator</code>.</li>
+          <li>If the operator is <code>+</code>, add. If it is <code>-</code>, subtract.</li>
+          <li>If it is <code>*</code>, multiply. If it is <code>/</code>, divide.</li>
+          <li>Print <code>Result =</code> followed by the value.</li>
+        </ol>
+      </div>
+      <div class="code-wrap"><h4>Code</h4>
+        <pre><code class="python">a = 8
+b = 4
+operator = &quot;*&quot;
+if operator == &quot;+&quot;:
+    result = a + b
+elif operator == &quot;-&quot;:
+    result = a - b
+elif operator == &quot;*&quot;:
+    result = a * b
+elif operator == &quot;/&quot;:
+    result = a / b
+print(&quot;Result =&quot;, result)</code></pre>
+      </div>
+      <div class="run sample"><h4>Sample run</h4>
+        <pre>Result = 32</pre>
+      </div>
+      <div class="run second">
+        <h4>Another value: operator = &quot;+&quot;</h4>
+        <pre>Result = 12</pre>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">Session 02 solution. Open this file in any browser. No internet connection is required.</div>
+  </footer>
+
+  <script>
+    const keywords = ["and", "elif", "else", "for", "if", "in", "not", "or", "while", "True", "False"];
+    const functions = ["print", "int", "float", "str", "type", "abs", "len", "range", "lower"];
+    document.querySelectorAll("code.python").forEach((block) => {
+      let text = block.textContent
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      const comments = [];
+      text = text.replace(/(#.*)$/gm, (match) => {
+        comments.push(match);
+        return "@@C" + (comments.length - 1) + "@@";
+      });
+      const strings = [];
+      text = text.replace(/(&quot;.*?&quot;|"[^"]*"|'[^']*')/g, (match) => {
+        strings.push(match);
+        return "@@S" + (strings.length - 1) + "@@";
+      });
+      text = text.replace(/\b(\d+)\b/g, '<span class="num">$1</span>');
+      keywords.forEach((word) => {
+        text = text.replace(new RegExp("\\b(" + word + ")\\b", "g"), '<span class="kw">$1</span>');
+      });
+      functions.forEach((word) => {
+        text = text.replace(new RegExp("\\b(" + word + ")\\b", "g"), '<span class="fn">$1</span>');
+      });
+      text = text.replace(/@@S(\d+)@@/g, (_, i) => '<span class="str">' + strings[Number(i)] + "</span>");
+      text = text.replace(/@@C(\d+)@@/g, (_, i) => '<span class="cmt">' + comments[Number(i)] + "</span>");
+      block.innerHTML = text;
+    });
+  </script>
+
+</body>
+</html>
